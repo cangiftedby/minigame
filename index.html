@@ -27,11 +27,11 @@
             position: relative;
             width: 100%;
             max-width: 400px;
-            height: 80vh;
+            height: 85vh;
             background: linear-gradient(to bottom, #ffb6c1, #ffe6e6);
             border: 3px solid #d63384;
             border-radius: 20px;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -51,27 +51,27 @@
         .story-box {
             background: rgba(255, 255, 255, 0.95);
             color: #333;
-            padding: 20px;
+            padding: 15px;
             border-radius: 15px;
             width: 100%;
-            font-size: 16px;
-            line-height: 1.5;
+            font-size: 15px;
+            line-height: 1.4;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            margin: 10px 0;
+            margin: 5px 0;
         }
         .choices {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
         .btn {
             background: #ff4d6d;
             color: white;
             border: none;
-            padding: 15px;
+            padding: 12px;
             border-radius: 12px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
             box-shadow: 0 4px #b3003b;
@@ -83,15 +83,15 @@
         }
         .feedback {
             font-weight: bold;
-            font-size: 16px;
-            min-height: 28px;
-            margin-top: 5px;
+            font-size: 15px;
+            min-height: 24px;
+            margin: 2px 0;
         }
     </style>
 </head>
 <body id="body-bg">
 
-    <div id="game-container" id="container-box">
+    <div id="game-container">
         <div class="header-tag" id="step-indicator">Bölüm 1 / 4</div>
         
         <div class="story-box" id="story-text">
@@ -101,7 +101,7 @@
         <div class="feedback" id="feedback-text"></div>
 
         <div class="choices" id="choices-container">
-            <!-- Butonlar -->
+            <!-- Butonlar buraya gelecek -->
         </div>
     </div>
 
@@ -148,7 +148,7 @@
             const step = steps[currentStep];
             document.getElementById('step-indicator').textContent = step.tag;
             document.getElementById('story-text').innerHTML = step.text;
-            document.getElementById('feedback-text ലേഖനം' || 'feedback-text').textContent = "";
+            document.getElementById('feedback-text').textContent = "";
             
             // Renkleri sıfırla
             document.body.style.background = "#1a0a10";
