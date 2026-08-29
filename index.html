@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Esila & Can Maceraları ❤️</title>
+    <title>Esila & Can ❤️</title>
     <style>
         * {
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
+            touch-action: manipulation;
         }
         body {
             margin: 0;
@@ -26,16 +27,17 @@
         #game-container {
             position: relative;
             width: 100%;
-            max-width: 450px;
-            height: 70vh;
-            background: linear-gradient(to bottom, #ffc0cb, #ffe6e6);
-            border-bottom: 4px solid #d63384;
+            max-width: 400px;
+            height: 65vh;
+            background: linear-gradient(to bottom, #ffb6c1, #ffe6e6);
+            border: 3px solid #d63384;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
         .ui {
             position: absolute;
-            top: 15px;
+            top: 10px;
             width: 100%;
             display: flex;
             justify-content: space-around;
@@ -43,32 +45,26 @@
             font-weight: bold;
             color: #b30047;
             z-index: 10;
-            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
         }
-        /* 2D Karakter Tasarımları (HTML/CSS ile Çizim) */
+        /* Karakterler */
         .character {
             position: absolute;
             width: 45px;
             height: 65px;
-            bottom: 20px;
-            transition: left 0.1s linear;
+            bottom: 15px;
         }
         #esila {
             left: 50px;
         }
-        #can {
-            right: 50px;
-        }
-        /* Türbanlı Esila */
         .esila-head {
             position: absolute;
             top: 0;
             left: 5px;
             width: 35px;
             height: 35px;
-            background: #d63384; /* Pembe türban */
+            background: #ff3366;
             border-radius: 50% 50% 40% 40%;
-            border: 2px solid #a82262;
+            border: 2px solid #b3003b;
         }
         .esila-body {
             position: absolute;
@@ -79,14 +75,20 @@
             background: #ff66b2;
             border-radius: 12px 12px 5px 5px;
         }
-        /* Siyah Saçlı Can */
+        #can-hedef {
+            position: absolute;
+            right: 40px;
+            bottom: 15px;
+            width: 45px;
+            height: 65px;
+        }
         .can-head {
             position: absolute;
             top: 0;
             left: 5px;
             width: 35px;
             height: 35px;
-            background: #ffdbac; /* Ten rengi */
+            background: #ffdbac;
             border-radius: 50%;
         }
         .can-hair {
@@ -95,7 +97,7 @@
             left: 4px;
             width: 37px;
             height: 15px;
-            background: #111; /* Siyah saç */
+            background: #111;
             border-radius: 50% 50% 20% 20%;
         }
         .can-body {
@@ -104,56 +106,50 @@
             left: 2px;
             width: 41px;
             height: 33px;
-            background: #2b580c; /* Şık gömlek/kazak */
+            background: #2b580c;
             border-radius: 12px 12px 5px 5px;
         }
-        /* Kalp Nesneleri */
+        /* Kalpler */
         .item {
             position: absolute;
-            width: 25px;
-            height: 25px;
+            width: 24px;
+            height: 24px;
             background-color: red;
             transform: rotate(45deg);
-            animation: fall linear infinite;
         }
         .item::before, .item::after {
             content: "";
             position: absolute;
-            width: 25px;
-            height: 25px;
+            width: 24px;
+            height: 24px;
             background-color: red;
             border-radius: 50%;
         }
-        .item::before { top: -12.5px; left: 0; }
-        .item::after { top: 0; left: -12.5px; }
-
-        @keyframes fall {
-            0% { top: -30px; }
-            100% { top: 100%; }
-        }
+        .item::before { top: -12px; left: 0; }
+        .item::after { top: 0; left: -12px; }
 
         /* Mobil Kontroller */
         .controls {
             display: flex;
             justify-content: space-between;
             width: 100%;
-            max-width: 450px;
+            max-width: 400px;
             padding: 15px;
             background: #2a111b;
+            border-radius: 0 0 15px 15px;
         }
         .btn {
             flex: 1;
             margin: 0 10px;
-            padding: 18px;
+            padding: 15px;
             background: #ff4d6d;
             color: white;
             border: none;
             border-radius: 12px;
-            font-size: 20px;
+            font-size: 22px;
             font-weight: bold;
             text-align: center;
             box-shadow: 0 4px #b3003b;
-            cursor: pointer;
         }
         .btn:active {
             transform: translateY(4px);
@@ -174,6 +170,7 @@
             text-align: center;
             padding: 20px;
             z-index: 20;
+            border-radius: 15px;
         }
         h2 { color: #ff4d6d; margin-bottom: 10px; }
         p { font-size: 16px; line-height: 1.5; color: #ffd1dc; margin-bottom: 20px; }
@@ -192,26 +189,23 @@
 <body>
 
     <div id="game-container">
-        <!-- Başlangıç / Bitiş Ekranı -->
         <div id="message-screen">
-            <h2 id="screen-title">Esila & Can ❤️</h2>
-            <p id="screen-text">Can, Esila'ya kalpleri toplamasında yardım et! Mobildeki sol ve sağ tuşları kullanarak Esila'yı hareket ettir, düşen kalpleri yakala.</p>
+            <h2 id="screen-title">Hoş Geldin Esila ❤️</h2>
+            <p id="screen-text">Can'a ulaşmak için düşen 10 kalbi topla! Sol ve sağ tuşları kullan.</p>
             <button class="start-btn" onclick="oyunuBaslat()">Oyuna Başla</button>
         </div>
 
         <div class="ui">
-            <span>Skor: <span id="score">0</span>/10</span>
-            <span>Can ❤️</span>
+            <span>Kalpler: <span id="score">0</span>/10</span>
+            <span>Esila & Can</span>
         </div>
 
-        <!-- Esila (Kontrol Edilen Karakter) -->
         <div id="esila" class="character">
             <div class="esila-head"></div>
             <div class="esila-body"></div>
         </div>
 
-        <!-- Can (Sabit Bekleyen / Destekleyen Karakter) -->
-        <div id="can" class="character" style="right: 20px; bottom: 20px;">
+        <div id="can-hedef">
             <div class="can-head">
                 <div class="can-hair"></div>
             </div>
@@ -219,110 +213,125 @@
         </div>
     </div>
 
-    <!-- Mobil Dokunmatik Tuşlar -->
     <div class="controls">
-        <button class="btn" ontouchstart="hareketBaslat(-1)" onmousedown="hareketBaslat(-1)" ontouchend="hareketDurdur()" onmouseup="hareketDurdur()">◀ Sol</button>
-        <button class="btn" ontouchstart="hareketBaslat(1)" onmousedown="hareketBaslat(1)" ontouchend="hareketDurdur()" onmouseup="hareketDurdur()">Sağ ▶</button>
+        <button class="btn" id="sol-btn">◀ Sol</button>
+        <button class="btn" id="sag-btn">Sağ ▶</button>
     </div>
 
     <script>
         let score = 0;
         let esilaX = 50;
         let oyunAktif = false;
-        let yon = 0;
-        let oyunDongusu;
-        let itemUretici;
+        let solBasili = false;
+        let sagBasili = false;
+        let kalpler = [];
 
         const esila = document.getElementById('esila');
         const scoreDisplay = document.getElementById('score');
         const messageScreen = document.getElementById('message-screen');
         const screenTitle = document.getElementById('screen-title');
         const screenText = document.getElementById('screen-text');
+        const container = document.getElementById('game-container');
+
+        // Dokunma ve Fare Olayları (Mobilde takılmasın diye optimize edildi)
+        const solBtn = document.getElementById('sol-btn');
+        const sagBtn = document.getElementById('sag-btn');
+
+        solBtn.addEventListener('touchstart', (e) => { e.preventDefault(); solBasili = true; });
+        solBtn.addEventListener('touchend', (e) => { e.preventDefault(); solBasili = false; });
+        solBtn.addEventListener('mousedown', () => { solBasili = true; });
+        solBtn.addEventListener('mouseup', () => { solBasili = false; });
+
+        sagBtn.addEventListener('touchstart', (e) => { e.preventDefault(); sagBasili = true; });
+        sagBtn.addEventListener('touchend', (e) => { e.preventDefault(); sagBasili = false; });
+        sagBtn.addEventListener('mousedown', () => { sagBasili = true; });
+        sagBtn.addEventListener('mouseup', () => { sagBasili = false; });
 
         function oyunuBaslat() {
             score = 0;
-            esilaX = 150;
+            esilaX = 50;
             scoreDisplay.textContent = score;
             messageScreen.style.display = 'none';
+            
+            // Eski kalpleri temizle
+            kalpler.forEach(k => k.element.remove());
+            kalpler = [];
+            
             oyunAktif = true;
-
-            // Kalp üretmeye başla
-            itemUretici = setInterval(kalp Olustur, 1200);
-            oyunDongusu = requestAnimationFrame(guncelle);
+            loop();
         }
 
-        function hareketBaslat(yonDegeri) {
-            yon = yonDegeri;
+        function kalpUret() {
+            if (!oyunAktif) return;
+            const kalpEl = document.createElement('div');
+            kalpEl.classList.add('item');
+            const randomX = Math.random() * 340;
+            kalpEl.style.left = randomX + 'px';
+            kalpEl.style.top = '-30px';
+            container.appendChild(kalpEl);
+
+            kalpler.push({
+                element: kalpEl,
+                x: randomX,
+                y: -30,
+                hiz: Math.random() * 1.5 + 2
+            });
         }
 
-        function hareketDurdur() {
-            yon = 0;
-        }
+        let uretimSayaci = 0;
 
-        function guncelle() {
+        function loop() {
             if (!oyunAktif) return;
 
-            // Esila'nın hareket mantığı (ekran sınırları içinde)
-            esilaX += yon * 6;
+            // Karakter hareket
+            if (solBasili) esilaX -= 5;
+            if (sagBasili) esilaX += 5;
             if (esilaX < 10) esilaX = 10;
-            if (esilaX > 350) esilaX = 350;
+            if (esilaX > 340) esilaX = 340;
             esila.style.left = esilaX + 'px';
 
-            // Düşen kalplerle çarpışma kontrolü
-            const kalpler = document.querySelectorAll('.item');
-            kalpler.forEach(kalp => {
-                const kalpRect = kalp.getBoundingClientRect();
-                const esilaRect = esila.getBoundingClientRect();
+            // Kalp üretimi
+            uretimSayaci++;
+            if (uretimSayaci % 50 === 0) {
+                kalpUret();
+            }
 
-                // Çarpışma algılama
+            // Kalpleri hareket ettir ve çarpışma kontrolü yap
+            for (let i = kalpler.length - 1; i >= 0; i--) {
+                let k = kalpler[i];
+                k.y += k.hiz;
+                k.element.style.top = k.y + 'px';
+
+                // Çarpışma kutusu (Esila ile kalp)
                 if (
-                    kalpRect.bottom >= esilaRect.top &&
-                    kalpRect.top <= esilaRect.bottom &&
-                    kalpRect.right >= esilaRect.left &&
-                    kalpRect.left <= esilaRect.right
+                    k.y >= 360 && k.y <= 420 &&
+                    k.x >= esilaX - 20 && k.x <= esilaX + 35
                 ) {
-                    kalp.remove();
+                    k.element.remove();
+                    kalpler.splice(i, 1);
                     score++;
                     scoreDisplay.textContent = score;
 
                     if (score >= 10) {
                         oyunuBitir();
+                        return;
                     }
+                } else if (k.y > 430) {
+                    k.element.remove();
+                    kalpler.splice(i, 1);
                 }
+            }
 
-                // Ekrandan çıkan kalpleri temizle
-                if (kalpRect.top > window.innerHeight * 0.7) {
-                    kalp.remove();
-                }
-            });
-
-            oyunDongusu = requestAnimationFrame(guncelle);
-        }
-
-        function kalpOlustur() {
-            if (!oyunAktif) return;
-            const container = document.getElementById('game-container');
-            const kalp = document.createElement('div');
-            kalp.classList.add('item');
-            
-            // Rastgele yatay konum
-            const randomX = Math.random() * 380;
-            kalp.style.left = randomX + 'px';
-            kalp.style.animationDuration = (Math.random() * 2 + 2) + 's'; // 2-4 saniye arası düşüş hızı
-            
-            container.appendChild(kalp);
+            requestAnimationFrame(loop);
         }
 
         function oyunuBitir() {
             oyunAktif = false;
-            clearInterval(itemUretici);
-            cancelAnimationFrame(oyunDongusu);
+            kalpler.forEach(k => k.element.remove());
+            kalpler = [];
 
-            // Eski kalpleri temizle
-            document.querySelectorAll('.item').forEach(k => k.remove());
-
-            screenTitle.textContent = "Sevgilim Esila ❤️";
-            screenText.innerHTML = "10 kalbi topladın!<br>Can seni çok seviyor, iyi ki varsın. Sonsuza kadar beraberiz! 🥰";
+            screenTitle.textContent = "İyi ki Varsın Esila ❤️";
+            screenText.innerHTML = "10 kalbi başarıyla topladın!<br>Can seni çok seviyor, iyi ki hayatımdasın. 🥰";
             messageScreen.style.display = 'flex';
             document.querySelector('.start-btn').textContent = "Tekrar Oyna";
         }
