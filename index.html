@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor: 11-11 ⚽</title>
+    <title>Skor: 11-11 ⚽ (Undertale Edition)</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: monospace, sans-serif;
         }
 
         body {
-            background: #0f172a;
+            background: #000;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             overflow: hidden;
-            color: #333;
+            color: #fff;
         }
 
         .phone-container {
@@ -43,7 +43,7 @@
             }
         }
 
-        /* WhatsApp tarzı Header */
+        /* WhatsApp Header */
         .chat-header {
             background: #005c4b;
             color: white;
@@ -65,16 +65,19 @@
             align-items: center;
             font-weight: bold;
             font-size: 18px;
+            font-family: sans-serif;
         }
 
         .chat-info h3 {
             font-size: 16px;
             margin-bottom: 2px;
+            font-family: sans-serif;
         }
 
         .chat-info span {
             font-size: 12px;
             opacity: 0.8;
+            font-family: sans-serif;
         }
 
         /* Sohbet Alanı */
@@ -97,6 +100,7 @@
             line-height: 1.4;
             position: relative;
             word-wrap: break-word;
+            font-family: sans-serif;
             opacity: 0;
             transform: translateY(10px);
             animation: fadeIn 0.3s forwards;
@@ -132,7 +136,7 @@
             line-height: 15px;
         }
 
-        /* Alt Kontrol Alanı (Butonlar) */
+        /* Alt Kontrol Alanı */
         .chat-footer {
             padding: 15px;
             background: #f0f2f5;
@@ -156,13 +160,13 @@
             transition: background 0.2s;
             text-align: center;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-family: sans-serif;
         }
 
         .action-btn:hover {
             background: #008f72;
         }
 
-        /* Bildirim Balonu (Yüzen) */
         .tiktok-alert {
             position: absolute;
             top: -60px;
@@ -180,38 +184,121 @@
             transition: top 0.5s ease;
             z-index: 20;
             border: 1px solid #fee2e2;
+            font-family: sans-serif;
         }
 
         .tiktok-alert.show {
             top: 20px;
+        }
+
+        /* Undertale Ekranı Stilleri */
+        #undertaleScreen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            color: white;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            z-index: 50;
+            box-sizing: border-box;
+        }
+
+        .ut-battle-field {
+            flex: 1;
+            border: 4px solid white;
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #050505;
+        }
+
+        .ut-heart {
+            color: #ff0055;
+            font-size: 32px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        .ut-dialogue-box {
+            height: 180px;
+            border: 4px solid white;
+            background: black;
+            padding: 15px;
+            font-size: 18px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ut-text {
+            height: 90px;
+            overflow: hidden;
+        }
+
+        .ut-next-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 8px;
+            text-align: right;
+            cursor: pointer;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .ut-next-btn:hover {
+            background: white;
+            color: black;
         }
     </style>
 </head>
 <body>
 
     <div class="phone-container">
-        <!-- TikTok Bildirim Simülasyonu -->
+        <!-- TikTok Bildirimi -->
         <div class="tiktok-alert" id="tiktokAlert">
             <span>🎵</span> Ekranın köşesinde o efsane 11-11 maç belirdi...
         </div>
 
-        <!-- Header -->
+        <!-- WhatsApp Header -->
         <div class="chat-header">
-            <div class="avatar">O</div>
+            <div class="avatar">E</div>
             <div class="chat-info">
-                <h3>O ❤️</h3>
+                <h3>Esila ❤️</h3>
                 <span>çevrimiçi</span>
             </div>
         </div>
 
-        <!-- Sohbet Akışı -->
-        <div class="chat-body" id="chatBody">
-            <!-- Mesajlar dinamik olarak buraya gelecek -->
-        </div>
+        <!-- Sohbet Alanı -->
+        <div class="chat-body" id="chatBody"></div>
 
         <!-- Buton Alanı -->
         <div class="chat-footer" id="chatFooter">
-            <button class="action-btn" id="mainBtn" onclick="nextStep()">TikTok'ta gezinmeye başla 📱</button>
+            <button class="action-btn" id="mainBtn" onclick="nextStep()">Hikayeyi başlatmak için dokun 📱</button>
+        </div>
+
+        <!-- Undertale Tarzı Sürpriz Ekranı -->
+        <div id="undertaleScreen">
+            <div style="text-align: center; font-size: 14px; letter-spacing: 2px; color: #aaa;">* KARŞILAŞMA *</div>
+            <div class="ut-battle-field">
+                <div class="ut-heart">❤️</div>
+            </div>
+            <div class="ut-dialogue-box">
+                <div class="ut-text" id="utTextContent">Yazı yükleniyor...</div>
+                <button class="ut-next-btn" onclick="nextUtStep()">[DEVAM ET ▶]</button>
+            </div>
         </div>
     </div>
 
@@ -220,8 +307,21 @@
         const chatFooter = document.getElementById('chatFooter');
         const tiktokAlert = document.getElementById('tiktokAlert');
         const mainBtn = document.getElementById('mainBtn');
+        const undertaleScreen = document.getElementById('undertaleScreen');
+        const utTextContent = document.getElementById('utTextContent');
 
         let step = 0;
+        let utStep = 0;
+
+        const utDialogues = [
+            "* Karşına Esila çıktı.",
+            "* Kahve/çay daveti yoktu... Sadece efsanevi bir 11-11'lik maç sohbeti vardı.",
+            "* Ama kader ağlarını ördü ve yollarınız kesişti.",
+            "* Can, Esila'ya baktı ve gülümsedi.",
+            "* Esila DURUMU KABUL ETTİ: Artık bu hikayenin başrolü sizsiniz.",
+            "* Savaşmak yerine... SEVGİ DOLU bir yola girdiniz. ❤️",
+            "Can: İyi ki o maçı gördüm, iyi ki sana yazdım Esila.<br><br>Esila: İyi ki cevap vermişim canımın içi. Seni çok seviyorum! ✨"
+        ];
 
         function addMessage(text, sender) {
             const msgDiv = document.createElement('div');
@@ -245,7 +345,7 @@
                 }, 3000);
 
                 setTimeout(() => {
-                    addMessage("Hey, TikTok'ta gezinirken bi video çıktı karşıma...", "outgoing");
+                    addMessage("Hey Esila, TikTok'ta gezinirken bi video çıktı karşıma...", "outgoing");
                 }, 500);
 
                 setTimeout(() => {
@@ -254,7 +354,7 @@
 
                 setTimeout(() => {
                     addMessage("11 e 11 biten maç mı olur halısaha maçı mı bu? 😂", "outgoing");
-                    showButton("Cevap gelmesini bekçi et... (Tıkla)");
+                    showButton("Cevap gelmesini bekle... (Tıkla)");
                     step = 1;
                 }, 2800);
 
@@ -270,7 +370,7 @@
                 addMessage("Valla öyle valla, halısaha yorgunluğundan bittik zaten 🫠", "incoming");
                 mainBtn.style.display = 'none';
                 setTimeout(() => {
-                    showButton("Sen de katıl bakalım...");
+                    showButton("Can'ın cevabını gör...");
                     step = 3;
                 }, 1200);
 
@@ -279,35 +379,25 @@
                 mainBtn.style.display = 'none';
                 setTimeout(() => {
                     addMessage("Hahaha koptum buna ya, iyi yakaladın detayı", "incoming");
-                    showButton("Ve o efsane soru...");
+                    showButton("Sistem dışına çık ve özel evrene geç... ⚡");
                     step = 4;
                 }, 1500);
 
             } else if (step === 4) {
-                addMessage("Peki bu tatlı tesadüfün şerefine bi kahve/yemek ısmarlasam kabul eder misin? ☕", "outgoing");
-                mainBtn.style.display = 'none';
-                setTimeout(() => {
-                    addMessage("Hmm... Düşünmem lazım 🤔", "incoming");
-                }, 1200);
-                setTimeout(() => {
-                    addMessage("Şaka şaka, kabul ediyorum tabi ki 🥰", "incoming");
-                    showButton("Hikayeyi sonlandır ❤️");
-                    step = 5;
-                }, 2500);
+                // Mesajlaşmadan çıkış ve Undertale moduna geçiş
+                document.querySelector('.phone-container').style.background = '#000';
+                undertaleScreen.style.display = 'flex';
+                utTextContent.innerHTML = utDialogues[0];
+            }
+        }
 
-            } else if (step === 5) {
-                chatBody.innerHTML = '';
-                addMessage("İyi ki o gün o TikTok'a denk gelmişim ve sana o mesajı atmışım. Seni çok seviyorum sevgilim! İyi ki varsın. 💍❤️", "incoming");
-                mainBtn.style.display = 'none';
-                
-                // Final konfeti/kutlama hissi için buton yerine tatlı bir not
-                const finalNote = document.createElement('div');
-                finalNote.style.textAlign = 'center';
-                finalNote.style.padding = '10px';
-                finalNote.style.fontSize = '13px';
-                finalNote.style.color = '#555';
-                finalNote.innerHTML = "Son 11-11'lik maçımız sonsuza kadar sürsün ✨";
-                chatFooter.appendChild(finalNote);
+        function nextUtStep() {
+            utStep++;
+            if (utStep < utDialogues.length) {
+                utTextContent.innerHTML = utDialogues[utStep];
+            } else {
+                utTextContent.innerHTML = "* Can & Esila hikayesi sonsuza kadar kaydedildi. ❤️<br><br><span style='color: #ff0055;'>OYUN BİTTİ, AMA SEVGİNİZ BİTMESİN.</span>";
+                document.querySelector('.ut-next-btn').style.display = 'none';
             }
         }
 
