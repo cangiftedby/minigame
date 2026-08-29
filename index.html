@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can & Esila ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+    user-select: none;
+}
+
+#game {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#screen {
+    width: min(900px, 94vw);
+    height: min(600px, 92vh);
+    border: 4px solid #fff;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 30%, #191919 0%, #060606 50%, #000 100%);
+}
+
+/* Yıldızlar */
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: .7;
+}
+
+/* BAŞLANGIÇ */
+
+#startScreen {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#startScreen h1 {
+    font-size: clamp(28px, 6vw, 55px);
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+#startScreen .heartTitle {
+    color: #ff315f;
+    font-size: 45px;
+    margin-bottom: 20px;
+    animation: pulse 1s infinite;
+}
+
+#startScreen p {
+    color: #888;
+    margin: 10px 20px 40px;
+}
+
+button {
+    background: #000;
+    color: white;
+    border: 3px solid white;
+    padding: 12px 28px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+/* OYUN */
+
+#world {
+    position: absolute;
+    inset: 0;
+    display: none;
+}
+
+/* Zemin */
+
+.floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 42%;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #111 0px,
+            #111 5px,
+            #080808 5px,
+            #080808 10px
+        );
+
+    border-top: 3px solid #222;
+}
+
+/* KARAKTERLER */
+
+.character {
+    position: absolute;
+    bottom: 39%;
+    width: 90px;
+    height: 135px;
+    transition: all 1.5s ease;
+}
+
+/* CAN */
+
+#player {
+    left: 16%;
+}
+
+.player-head {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    background: #f5d0b5;
+    border: 3px solid white;
+    border-radius: 50%;
+    left: 24px;
+    top: 0;
+}
+
+.player-hair {
+    position: absolute;
+    width: 50px;
+    height: 24px;
+    background: #111;
+    border: 3px solid white;
+    left: 20px;
+    top: -5px;
+    border-radius: 50% 50% 20% 20%;
+}
+
+.player-body {
+    position: absolute;
+    width: 53px;
+    height: 60px;
+    background: #2525a8;
+    border: 3px solid white;
+    left: 19px;
+    top: 44px;
+}
+
+.player-leg1,
+.player-leg2 {
+    position: absolute;
+    width: 18px;
+    height: 30px;
+    background: #333;
+    border: 3px solid white;
+    top: 101px;
+}
+
+.player-leg1 {
+    left: 20px;
+}
+
+.player-leg2 {
+    left: 51px;
+}
+
+/* ESİLA */
+
+#love {
+    right: 16%;
+    opacity: 0;
+}
+
+.love-head {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    background: #f5d0b5;
+    border: 3px solid white;
+    border-radius: 50%;
+    left: 24px;
+    top: 5px;
+}
+
+/*
+Esila'nın saçları görünmüyor;
+koyu renk saç/baş kısmı sade şekilde kapalı.
+*/
+
+.love-hair {
+    position: absolute;
+    width: 59px;
+    height: 68px;
+    background: #181818;
+    border: 3px solid white;
+    left: 16px;
+    top: -8px;
+    border-radius: 50% 50% 35% 35%;
+    z-index: -1;
+}
+
+.love-body {
+    position: absolute;
+    width: 60px;
+    height: 66px;
+    background: #8a2452;
+    border: 3px solid white;
+    left: 15px;
+    top: 45px;
+    border-radius: 20px 20px 5px 5px;
+}
+
+.love-leg1,
+.love-leg2 {
+    position: absolute;
+    width: 18px;
+    height: 25px;
+    background: #222;
+    border: 3px solid white;
+    top: 106px;
+}
+
+.love-leg1 {
+    left: 22px;
+}
+
+.love-leg2 {
+    left: 51px;
+}
+
+/* DİYALOG */
+
+#dialogue {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    min-height: 130px;
+
+    background: #000;
+    border: 4px solid white;
+
+    padding: 18px 20px;
+
+    z-index: 20;
+    display: none;
+
+    cursor: pointer;
+}
+
+#name {
+    color: #ff6b9d;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#text {
+    font-size: clamp(14px, 2vw, 19px);
+    line-height: 1.6;
+    white-space: pre-line;
+    min-height: 55px;
+}
+
+#continue {
+    position: absolute;
+    right: 14px;
+    bottom: 8px;
+    color: #aaa;
+    animation: blink 1s infinite;
+}
+
+/* SEÇİMLER */
+
+#choices {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.94);
+    z-index: 40;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.choiceTitle {
+    color: #ff6b9d;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.choice {
+    width: 260px;
+    padding: 11px;
+    margin: 5px;
+
+    border: 2px solid white;
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.choice:hover {
+    background: white;
+    color: black;
+}
+
+/* KALP */
+
+.heart {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #ff315f;
+    transform: rotate(45deg);
+    animation: heartbeat .8s infinite;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #ff315f;
+    border-radius: 50%;
+}
+
+.heart:before {
+    left: -11px;
+}
+
+.heart:after {
+    top: -11px;
+}
+
+/* FİNAL */
+
+#ending {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 100;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 30px;
+}
+
+#endingText {
+    max-width: 650px;
+    font-size: clamp(15px, 2.5vw, 23px);
+    line-height: 1.9;
+}
+
+.finalHeart {
+    color: #ff315f;
+    font-size: 60px;
+    animation: pulse 1s infinite;
+}
+
+.small {
+    color: #666;
+    font-size: 14px;
+    margin-top: 35px;
+}
+
+/* ANİMASYONLAR */
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: rotate(45deg) scale(1.2);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.25);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="screen">
+
+<!-- BAŞLANGIÇ -->
+
+<div id="startScreen">
+
+    <div class="heartTitle">♥</div>
+
+    <h1>SANA GİDEN YOL</h1>
+
+    <p>
+        Küçük bir hikâye.<br>
+        Sadece Can ve Esila için.
+    </p>
+
+    <button onclick="startGame()">
+        BAŞLA
+    </button>
+
+</div>
+
+
+<!-- OYUN -->
+
+<div id="world">
+
+    <!-- YILDIZLAR -->
+
+    <div class="star" style="left:8%;top:10%"></div>
+    <div class="star" style="left:20%;top:20%"></div>
+    <div class="star" style="left:35%;top:12%"></div>
+    <div class="star" style="left:50%;top:22%"></div>
+    <div class="star" style="left:70%;top:10%"></div>
+    <div class="star" style="left:83%;top:25%"></div>
+    <div class="star" style="left:92%;top:12%"></div>
+
+    <div class="floor"></div>
+
+
+    <!-- CAN -->
+
+    <div id="player" class="character">
+
+        <div class="player-hair"></div>
+
+        <div class="player-head"></div>
+
+        <div class="player-body"></div>
+
+        <div class="player-leg1"></div>
+        <div class="player-leg2"></div>
+
+    </div>
+
+
+    <!-- ESİLA -->
+
+    <div id="love" class="character">
+
+        <div class="love-hair"></div>
+
+        <div class="love-head"></div>
+
+        <div class="love-body"></div>
+
+        <div class="love-leg1"></div>
+        <div class="love-leg2"></div>
+
+    </div>
+
+
+    <!-- DİYALOG -->
+
+    <div id="dialogue">
+
+        <div id="name"></div>
+
+        <div id="text"></div>
+
+        <div id="continue">
+            ▼
+        </div>
+
+    </div>
+
+
+    <!-- SEÇİMLER -->
+
+    <div id="choices">
+
+        <div class="choiceTitle">
+            NE YAPACAKSIN?
+        </div>
+
+        <div class="choice" onclick="choose(1)">
+            FIGHT
+        </div>
+
+        <div class="choice" onclick="choose(2)">
+            ACT
+        </div>
+
+        <div class="choice" onclick="choose(3)">
+            ITEM
+        </div>
+
+        <div class="choice" onclick="choose(4)">
+            SPARE
+        </div>
+
+    </div>
+
+
+    <!-- FİNAL -->
+
+    <div id="ending">
+
+        <div id="endingText"></div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/*
+=============================================
+CAN & ESİLA
+=============================================
+*/
+
+const BEN = "Can";
+const SEVGILIM = "Esila";
+
+
+const startScreen =
+document.getElementById("startScreen");
+
+const world =
+document.getElementById("world");
+
+const dialogue =
+document.getElementById("dialogue");
+
+const nameBox =
+document.getElementById("name");
+
+const textBox =
+document.getElementById("text");
+
+const player =
+document.getElementById("player");
+
+const love =
+document.getElementById("love");
+
+const choices =
+document.getElementById("choices");
+
+const ending =
+document.getElementById("ending");
+
+const endingText =
+document.getElementById("endingText");
+
+
+let current = 0;
+let typing = false;
+let fullText = "";
+let typingTimer;
+
+
+/*
+=============================================
+HİKÂYE
+=============================================
+*/
+
+const story = [
+
+    [
+        "",
+        "Bazı yollar insanı bir yere götürmez..."
+    ],
+
+    [
+        "",
+        "Bazı yollar ise hayatındaki en önemli insana götürür."
+    ],
+
+    [
+        BEN,
+        "Buraya nasıl geldiğimi bilmiyorum."
+    ],
+
+    [
+        BEN,
+        "Ama birini bulmam gerektiğini hissediyorum."
+    ],
+
+    [
+        "",
+        "Sessizce ilerliyorsun..."
+    ],
+
+    [
+        "",
+        "Uzakta bir siluet görüyorsun."
+    ],
+
+    [
+        SEVGILIM,
+        "Sonunda geldin."
+    ],
+
+    [
+        BEN,
+        "Seni bulacağımı biliyordum."
+    ],
+
+    [
+        SEVGILIM,
+        "Beni neden aradın?"
+    ],
+
+    [
+        BEN,
+        "Çünkü sana söylemek istediğim bir şey var."
+    ],
+
+    [
+        "",
+        "Kalbin biraz daha hızlı atıyor."
+    ],
+
+    [
+        SEVGILIM,
+        "Dinliyorum Can..."
+    ],
+
+    [
+        BEN,
+        "Bazen ne kadar söylesem de yetmeyecekmiş gibi geliyor."
+    ],
+
+    [
+        BEN,
+        "Ama yine de söylemek istiyorum."
+    ],
+
+    [
+        SEVGILIM,
+        "Neyi?"
+    ],
+
+    [
+        "",
+        "Önünde dört seçenek beliriyor."
+    ]
+
+];
+
+
+/*
+=============================================
+OYUNU BAŞLAT
+=============================================
+*/
+
+function startGame() {
+
+    startScreen.style.display = "none";
+
+    world.style.display = "block";
+
+    showDialogue();
+
+}
+
+
+/*
+=============================================
+DİYALOG
+=============================================
+*/
+
+function showDialogue() {
+
+    if (current >= story.length) {
+
+        showChoices();
+
+        return;
+
+    }
+
+    const speaker =
+    story[current][0];
+
+    const message =
+    story[current][1];
+
+    dialogue.style.display = "block";
+
+    nameBox.textContent = speaker;
+
+    textBox.textContent = "";
+
+    fullText = message;
+
+    typing = true;
+
+    clearInterval(typingTimer);
+
+    let i = 0;
+
+    typingTimer = setInterval(() => {
+
+        if (i < fullText.length) {
+
+            textBox.textContent +=
+            fullText[i];
+
+            i++;
+
+        } else {
+
+            clearInterval(typingTimer);
+
+            typing = false;
+
+        }
+
+    }, 28);
+
+}
+
+
+/*
+=============================================
+DİYALOĞA TIKLAMA
+=============================================
+*/
+
+dialogue.addEventListener("click", () => {
+
+    if (typing) {
+
+        clearInterval(typingTimer);
+
+        textBox.textContent =
+        fullText;
+
+        typing = false;
+
+        return;
+
+    }
+
+    current++;
+
+    showDialogue();
+
+});
+
+
+/*
+=============================================
+SEÇİMLER
+=============================================
+*/
+
+function showChoices() {
+
+    dialogue.style.display = "none";
+
+    choices.style.display = "flex";
+
+}
+
+
+function choose(choice) {
+
+    choices.style.display = "none";
+
+    dialogue.style.display = "block";
+
+    let message = "";
+
+
+    if (choice === 1) {
+
+        message =
+        "FIGHT seçtin.\n\nAma Can'ın gerçekten savaşmak istediği biri yok.\n\nÇünkü karşısındaki kişi onun için bir düşman değil.";
+
+    }
+
+
+    if (choice === 2) {
+
+        message =
+        "ACT seçtin.\n\nEsila'ya baktın.\n\nVe onu ilk gördüğün andaki o güzel hissi tekrar hatırladın.";
+
+    }
+
+
+    if (choice === 3) {
+
+        message =
+        "ITEM seçtin.\n\nÇantanda sadece bir eşya var.\n\n❤️ KALBİN\n\nOnu Esila'ya vermek istiyorsun.";
+
+    }
+
+
+    if (choice === 4) {
+
+        message =
+        "SPARE seçtin.\n\nÇünkü bazı insanlar savaşılacak insanlar değildir.\n\nBazı insanlar sevilecek insanlardır.";
+
+    }
+
+
+    nameBox.textContent = "";
+
+    textBox.textContent = "";
+
+    fullText = message;
+
+    typing = true;
+
+    clearInterval(typingTimer);
+
+    let i = 0;
+
+    typingTimer = setInterval(() => {
+
+        if (i < fullText.length) {
+
+            textBox.textContent +=
+            fullText[i];
+
+            i++;
+
+        } else {
+
+            clearInterval(typingTimer);
+
+            typing = false;
+
+        }
+
+    }, 25);
+
+
+    dialogue.onclick = function() {
+
+        if (typing) {
+
+            clearInterval(typingTimer);
+
+            textBox.textContent =
+            fullText;
+
+            typing = false;
+
+            return;
+
+        }
+
+        showFinal();
+
+    };
+
+}
+
+
+/*
+=============================================
+FİNAL
+=============================================
+*/
+
+function showFinal() {
+
+    dialogue.style.display = "none";
+
+    /*
+    Can ve Esila birbirlerine yaklaşır.
+    */
+
+    player.style.left = "37%";
+
+    love.style.right = "37%";
+
+    love.style.opacity = "1";
+
+
+    /*
+    Kalp
+    */
+
+    createHeart();
+
+
+    setTimeout(() => {
+
+        ending.style.display = "flex";
+
+
+        endingText.innerHTML = `
+
+            <div class="finalHeart">
+                ♥
+            </div>
+
+            <p>
+                Bazen insan hayatında<br>
+                birini bulur...
+            </p>
+
+            <p>
+                Ve o andan sonra<br>
+                dünya biraz daha güzel görünür.
+            </p>
+
+            <p>
+                <strong>Esila,</strong>
+            </p>
+
+            <p>
+                Bu küçük oyunun sonuna geldin.
+            </p>
+
+            <p>
+                Ama benim seninle ilgili<br>
+                hikâyem daha yeni başlıyor.
+            </p>
+
+            <p>
+                İyi ki hayatımdasın.<br>
+                İyi ki seni tanımışım.
+            </p>
+
+            <p>
+                <strong>
+                    Seni çok seviyorum. ❤️
+                </strong>
+            </p>
+
+            <p class="small">
+                — Can
+            </p>
+
+            <p class="small">
+                ESİLA ❤️ CAN
+            </p>
+
+            <p class="small">
+                THE END
+            </p>
+
+        `;
+
+    }, 1800);
+
+}
+
+
+/*
+=============================================
+KALP ANİMASYONU
+=============================================
+*/
+
+function createHeart() {
+
+    const heart =
+    document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.style.left = "50%";
+
+    heart.style.bottom = "48%";
+
+    world.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
