@@ -2,419 +2,329 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor: 11-11 (Can & Esila)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Esila & Can Maceraları ❤️</title>
     <style>
         * {
             box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background: #0f172a;
+            background: #1a0a10;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             height: 100vh;
-            overflow: hidden;
-            color: #111;
+            color: white;
         }
-
-        .phone-container {
+        #game-container {
+            position: relative;
             width: 100%;
-            max-width: 400px;
-            height: 100%;
-            max-height: 850px;
-            background: #efe7dd;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
+            max-width: 450px;
+            height: 70vh;
+            background: linear-gradient(to bottom, #ffc0cb, #ffe6e6);
+            border-bottom: 4px solid #d63384;
             overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
-
-        @media (min-width: 401px) {
-            .phone-container {
-                border-radius: 40px;
-                border: 10px solid #334155;
-                height: 90vh;
-            }
-        }
-
-        /* WhatsApp Header */
-        .chat-header {
-            background: #005c4b;
-            color: white;
-            padding: 15px;
+        .ui {
+            position: absolute;
+            top: 15px;
+            width: 100%;
             display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            z-index: 10;
-        }
-
-        .avatar {
-            width: 40px;
-            height: 40px;
-            background: #128c7e;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
+            justify-content: space-around;
             font-size: 18px;
-            color: white;
-        }
-
-        .chat-info h3 {
-            font-size: 16px;
-            margin-bottom: 2px;
-        }
-
-        .chat-info span {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        /* Sohbet Alanı */
-        .chat-body {
-            flex: 1;
-            padding: 15px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background-color: #efe7dd;
-            background-image: radial-gradient(#d1d7db 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        .message {
-            max-width: 80%;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            line-height: 1.4;
-            position: relative;
-            word-wrap: break-word;
-            opacity: 0;
-            transform: translateY(10px);
-            animation: fadeIn 0.3s forwards;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .message.incoming {
-            background: #ffffff;
-            color: #111;
-            align-self: flex-start;
-            border-top-left-radius: 0;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-        }
-
-        .message.outgoing {
-            background: #d9fdd3;
-            color: #111;
-            align-self: flex-end;
-            border-top-right-radius: 0;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-        }
-
-        .message .time {
-            font-size: 10px;
-            color: #667781;
-            float: right;
-            margin-left: 10px;
-            margin-top: 4px;
-            line-height: 15px;
-        }
-
-        /* Alt Kontrol Alanı */
-        .chat-footer {
-            padding: 15px;
-            background: #f0f2f5;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            min-height: 80px;
-            justify-content: center;
+            font-weight: bold;
+            color: #b30047;
             z-index: 10;
-            border-top: 1px solid #ddd;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        /* 2D Karakter Tasarımları (HTML/CSS ile Çizim) */
+        .character {
+            position: absolute;
+            width: 45px;
+            height: 65px;
+            bottom: 20px;
+            transition: left 0.1s linear;
+        }
+        #esila {
+            left: 50px;
+        }
+        #can {
+            right: 50px;
+        }
+        /* Türbanlı Esila */
+        .esila-head {
+            position: absolute;
+            top: 0;
+            left: 5px;
+            width: 35px;
+            height: 35px;
+            background: #d63384; /* Pembe türban */
+            border-radius: 50% 50% 40% 40%;
+            border: 2px solid #a82262;
+        }
+        .esila-body {
+            position: absolute;
+            top: 32px;
+            left: 2px;
+            width: 41px;
+            height: 33px;
+            background: #ff66b2;
+            border-radius: 12px 12px 5px 5px;
+        }
+        /* Siyah Saçlı Can */
+        .can-head {
+            position: absolute;
+            top: 0;
+            left: 5px;
+            width: 35px;
+            height: 35px;
+            background: #ffdbac; /* Ten rengi */
+            border-radius: 50%;
+        }
+        .can-hair {
+            position: absolute;
+            top: -2px;
+            left: 4px;
+            width: 37px;
+            height: 15px;
+            background: #111; /* Siyah saç */
+            border-radius: 50% 50% 20% 20%;
+        }
+        .can-body {
+            position: absolute;
+            top: 32px;
+            left: 2px;
+            width: 41px;
+            height: 33px;
+            background: #2b580c; /* Şık gömlek/kazak */
+            border-radius: 12px 12px 5px 5px;
+        }
+        /* Kalp Nesneleri */
+        .item {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: red;
+            transform: rotate(45deg);
+            animation: fall linear infinite;
+        }
+        .item::before, .item::after {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: red;
+            border-radius: 50%;
+        }
+        .item::before { top: -12.5px; left: 0; }
+        .item::after { top: 0; left: -12.5px; }
+
+        @keyframes fall {
+            0% { top: -30px; }
+            100% { top: 100%; }
         }
 
-        .action-btn {
-            background: #00a884;
+        /* Mobil Kontroller */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 450px;
+            padding: 15px;
+            background: #2a111b;
+        }
+        .btn {
+            flex: 1;
+            margin: 0 10px;
+            padding: 18px;
+            background: #ff4d6d;
             color: white;
             border: none;
-            padding: 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .action-btn:hover {
-            background: #008f72;
-        }
-
-        .tiktok-alert {
-            position: absolute;
-            top: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #ffffff;
-            padding: 10px 20px;
-            border-radius: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            font-size: 13px;
+            border-radius: 12px;
+            font-size: 20px;
             font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: top 0.5s ease;
-            z-index: 20;
-            border: 1px solid #fee2e2;
-            color: #111;
+            text-align: center;
+            box-shadow: 0 4px #b3003b;
+            cursor: pointer;
+        }
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 #b3003b;
         }
 
-        .tiktok-alert.show {
-            top: 20px;
-        }
-
-        /* Undertale Ekranı Stilleri */
-        #undertaleScreen {
-            display: none;
+        #message-screen {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: black;
-            color: white;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 20px;
-            z-index: 50;
-            box-sizing: border-box;
-            font-family: monospace;
-        }
-
-        .ut-battle-field {
-            flex: 1;
-            border: 4px solid white;
-            margin-bottom: 20px;
-            position: relative;
+            background: rgba(26, 10, 16, 0.95);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            background: #050505;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 20;
         }
-
-        .ut-heart {
-            color: #ff0055;
-            font-size: 32px;
-            animation: pulse 1s infinite alternate;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.3); }
-        }
-
-        .ut-dialogue-box {
-            height: 190px;
-            border: 4px solid white;
-            background: black;
-            padding: 15px;
-            font-size: 16px;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .ut-text {
-            height: 100px;
-            overflow: hidden;
-        }
-
-        .ut-controls {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        .ut-btn {
-            background: transparent;
-            border: 2px solid white;
+        h2 { color: #ff4d6d; margin-bottom: 10px; }
+        p { font-size: 16px; line-height: 1.5; color: #ffd1dc; margin-bottom: 20px; }
+        .start-btn {
+            background: #ff4d6d;
             color: white;
-            padding: 6px 12px;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            font-weight: bold;
             cursor: pointer;
-            font-family: monospace;
-            font-size: 13px;
-        }
-
-        .ut-btn:hover {
-            background: white;
-            color: black;
         }
     </style>
 </head>
 <body>
 
-    <div class="phone-container">
-        <!-- TikTok Bildirimi -->
-        <div class="tiktok-alert" id="tiktokAlert">
-            <span>🎵</span> TikTok'ta skoru 11-11 olan o gizemli video karşına çıktı...
+    <div id="game-container">
+        <!-- Başlangıç / Bitiş Ekranı -->
+        <div id="message-screen">
+            <h2 id="screen-title">Esila & Can ❤️</h2>
+            <p id="screen-text">Can, Esila'ya kalpleri toplamasında yardım et! Mobildeki sol ve sağ tuşları kullanarak Esila'yı hareket ettir, düşen kalpleri yakala.</p>
+            <button class="start-btn" onclick="oyunuBaslat()">Oyuna Başla</button>
         </div>
 
-        <!-- WhatsApp Header -->
-        <div class="chat-header">
-            <div class="avatar">E</div>
-            <div class="chat-info">
-                <h3>Esila ❤️</h3>
-                <span>çevrimiçi</span>
-            </div>
+        <div class="ui">
+            <span>Skor: <span id="score">0</span>/10</span>
+            <span>Can ❤️</span>
         </div>
 
-        <!-- Sohbet Alanı -->
-        <div class="chat-body" id="chatBody"></div>
-
-        <!-- Buton Alanı -->
-        <div class="chat-footer" id="chatFooter">
-            <button class="action-btn" id="mainBtn" onclick="nextStep()">TikTok'ta gezinmeye başla 📱</button>
+        <!-- Esila (Kontrol Edilen Karakter) -->
+        <div id="esila" class="character">
+            <div class="esila-head"></div>
+            <div class="esila-body"></div>
         </div>
 
-        <!-- Undertale Tarzı Sürpriz Alanı -->
-        <div id="undertaleScreen">
-            <div style="text-align: center; font-size: 13px; letter-spacing: 3px; color: #888;">* ANI YOLCULUĞU (UNDERTALE MODU) *</div>
-            <div class="ut-battle-field">
-                <div class="ut-heart">❤️</div>
+        <!-- Can (Sabit Bekleyen / Destekleyen Karakter) -->
+        <div id="can" class="character" style="right: 20px; bottom: 20px;">
+            <div class="can-head">
+                <div class="can-hair"></div>
             </div>
-            <div class="ut-dialogue-box">
-                <div class="ut-text" id="utTextContent">Yükleniyor...</div>
-                <div class="ut-controls">
-                    <button class="ut-btn" onclick="prevUtStep()" id="utPrevBtn" style="display:none;">[GERİ]</button>
-                    <button class="ut-btn" onclick="nextUtStep()">[DEVAM ET ▶]</button>
-                </div>
-            </div>
+            <div class="can-body"></div>
         </div>
     </div>
 
+    <!-- Mobil Dokunmatik Tuşlar -->
+    <div class="controls">
+        <button class="btn" ontouchstart="hareketBaslat(-1)" onmousedown="hareketBaslat(-1)" ontouchend="hareketDurdur()" onmouseup="hareketDurdur()">◀ Sol</button>
+        <button class="btn" ontouchstart="hareketBaslat(1)" onmousedown="hareketBaslat(1)" ontouchend="hareketDurdur()" onmouseup="hareketDurdur()">Sağ ▶</button>
+    </div>
+
     <script>
-        const chatBody = document.getElementById('chatBody');
-        const chatFooter = document.getElementById('chatFooter');
-        const tiktokAlert = document.getElementById('tiktokAlert');
-        const mainBtn = document.getElementById('mainBtn');
-        const undertaleScreen = document.getElementById('undertaleScreen');
-        const utTextContent = document.getElementById('utTextContent');
-        const utPrevBtn = document.getElementById('utPrevBtn');
+        let score = 0;
+        let esilaX = 50;
+        let oyunAktif = false;
+        let yon = 0;
+        let oyunDongusu;
+        let itemUretici;
 
-        let step = 0;
-        let utStep = 0;
+        const esila = document.getElementById('esila');
+        const scoreDisplay = document.getElementById('score');
+        const messageScreen = document.getElementById('message-screen');
+        const screenTitle = document.getElementById('screen-title');
+        const screenText = document.getElementById('screen-text');
 
-        const utDialogues = [
-            "* Karşına Esila çıktı. Ortamda gerginlik yok, sadece kahkahalar var.",
-            "* O anı hatırlasana Can... Sadece ekrana bakıp '11-11 biten maç mı olur' demiştin.",
-            "* Esila ilk başta şaşırdı, sonra telefonuna bakıp sessizce gülümsemişti.",
-            "* Aradan zaman geçti, mesajlar çoğaldı, günlük hayatın koşturmacası içinde birbirinizin en güzel limanı oldunuz.",
-            "* Bazen uzun uzun konuştunuz, bazen sadece ekranın iki ucundan birbirinizi gülümsettiniz.",
-            "* Sistem dışı bir evrendesin şu an. Kahve daveti falan yok, tamamen kaderin cilvesi.",
-            "* Can, Esila'ya baktı... Hayatının en doğru kararını o gün o TikTok videosunda vermişti.",
-            "* Esila gülümsedi ve içinden geçeni fısıldadı: 'İyi ki o mesajı attın Can.'",
-            "* VE BÖYLECE... Bu hikaye hiçbir zaman bitmeyecek bir oyuna dönüştü. ❤️<br><br><span style='color: #ff0055;'>SEVGİLİLER GÜNÜ / YILDIZLARINIZ SONSUZA KADAR KİLİTLENDİ.</span>"
-        ];
+        function oyunuBaslat() {
+            score = 0;
+            esilaX = 150;
+            scoreDisplay.textContent = score;
+            messageScreen.style.display = 'none';
+            oyunAktif = true;
 
-        function addMessage(text, sender) {
-            const msgDiv = document.createElement('div');
-            msgDiv.classList.add('message', sender);
-            
-            const now = new Date();
-            const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-            msgDiv.innerHTML = `${text}<span class="time">${timeString}</span>`;
-            chatBody.appendChild(msgDiv);
-            chatBody.scrollTop = chatBody.scrollHeight;
+            // Kalp üretmeye başla
+            itemUretici = setInterval(kalp Olustur, 1200);
+            oyunDongusu = requestAnimationFrame(guncelle);
         }
 
-        function nextStep() {
-            if (step === 0) {
-                tiktokAlert.classList.add('show');
-                mainBtn.style.display = 'none';
-                
-                setTimeout(() => {
-                    tiktokAlert.classList.remove('show');
-                }, 3500);
-
-                setTimeout(() => {
-                    addMessage("Ekranda az önce o tuhaf video belirdi...", "outgoing");
-                }, 800);
-
-                setTimeout(() => {
-                    addMessage("11 e 11 biten maç mı olur halısaha maçı mı bu?", "outgoing");
-                    showButton("Cevabın gelmesini beklemek için dokun...");
-                    step = 1;
-                }, 2500);
-
-            } else if (step === 1) {
-                mainBtn.style.display = 'none';
-                setTimeout(() => {
-                    addMessage("hahahahah", "incoming");
-                    showButton("Mesajı okuduktan sonra düşünmek için tıkla ✨");
-                    step = 2;
-                }, 1500);
-
-            } else if (step === 2) {
-                mainBtn.style.display = 'none';
-                setTimeout(() => {
-                    addMessage("O gülüşten sonra her şeyin değişeceğini hissediyordun...", "outgoing");
-                    showButton("Zamanı ileri sarmak ve Undertale evrenine geçmek için dokun ⚡");
-                    step = 3;
-                }, 1200);
-
-            } else if (step === 3) {
-                // Undertale ekranına geçiş
-                document.querySelector('.phone-container').style.background = '#000';
-                undertaleScreen.style.display = 'flex';
-                utTextContent.innerHTML = utDialogues[0];
-            }
+        function hareketBaslat(yonDegeri) {
+            yon = yonDegeri;
         }
 
-        function nextUtStep() {
-            utStep++;
-            if (utStep < utDialogues.length) {
-                utTextContent.innerHTML = utDialogues[utStep];
-                utPrevBtn.style.display = 'inline-block';
-            } else {
-                utTextContent.innerHTML = "* Oyunun sonuna geldin ama gerçeği hiç bitmeyecek. Seni seviyorum Esila. ❤️";
-                document.querySelector('.ut-controls').style.display = 'none';
-            }
+        function hareketDurdur() {
+            yon = 0;
         }
 
-        function prevUtStep() {
-            if (utStep > 0) {
-                utStep--;
-                utTextContent.innerHTML = utDialogues[utStep];
-                if (utStep === 0) {
-                    utPrevBtn.style.display = 'none';
+        function guncelle() {
+            if (!oyunAktif) return;
+
+            // Esila'nın hareket mantığı (ekran sınırları içinde)
+            esilaX += yon * 6;
+            if (esilaX < 10) esilaX = 10;
+            if (esilaX > 350) esilaX = 350;
+            esila.style.left = esilaX + 'px';
+
+            // Düşen kalplerle çarpışma kontrolü
+            const kalpler = document.querySelectorAll('.item');
+            kalpler.forEach(kalp => {
+                const kalpRect = kalp.getBoundingClientRect();
+                const esilaRect = esila.getBoundingClientRect();
+
+                // Çarpışma algılama
+                if (
+                    kalpRect.bottom >= esilaRect.top &&
+                    kalpRect.top <= esilaRect.bottom &&
+                    kalpRect.right >= esilaRect.left &&
+                    kalpRect.left <= esilaRect.right
+                ) {
+                    kalp.remove();
+                    score++;
+                    scoreDisplay.textContent = score;
+
+                    if (score >= 10) {
+                        oyunuBitir();
+                    }
                 }
-            }
+
+                // Ekrandan çıkan kalpleri temizle
+                if (kalpRect.top > window.innerHeight * 0.7) {
+                    kalp.remove();
+                }
+            });
+
+            oyunDongusu = requestAnimationFrame(guncelle);
         }
 
-        function showButton(text) {
-            mainBtn.innerText = text;
-            mainBtn.style.display = 'block';
-            chatFooter.appendChild(mainBtn);
+        function kalpOlustur() {
+            if (!oyunAktif) return;
+            const container = document.getElementById('game-container');
+            const kalp = document.createElement('div');
+            kalp.classList.add('item');
+            
+            // Rastgele yatay konum
+            const randomX = Math.random() * 380;
+            kalp.style.left = randomX + 'px';
+            kalp.style.animationDuration = (Math.random() * 2 + 2) + 's'; // 2-4 saniye arası düşüş hızı
+            
+            container.appendChild(kalp);
+        }
+
+        function oyunuBitir() {
+            oyunAktif = false;
+            clearInterval(itemUretici);
+            cancelAnimationFrame(oyunDongusu);
+
+            // Eski kalpleri temizle
+            document.querySelectorAll('.item').forEach(k => k.remove());
+
+            screenTitle.textContent = "Sevgilim Esila ❤️";
+            screenText.innerHTML = "10 kalbi topladın!<br>Can seni çok seviyor, iyi ki varsın. Sonsuza kadar beraberiz! 🥰";
+            messageScreen.style.display = 'flex';
+            document.querySelector('.start-btn').textContent = "Tekrar Oyna";
         }
     </script>
 </body>
