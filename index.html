@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Esila & Can ❤️</title>
+    <title>Esila'ya Özel Sürpriz ❤️</title>
     <style>
         * {
             box-sizing: border-box;
@@ -21,6 +21,7 @@
             height: 100vh;
             color: white;
             overflow: hidden;
+            transition: background 0.3s ease;
         }
         #game-container {
             position: relative;
@@ -37,6 +38,7 @@
             align-items: center;
             text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         .header-tag {
             background: #d63384;
@@ -47,7 +49,7 @@
             font-weight: bold;
         }
         .story-box {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             color: #333;
             padding: 20px;
             border-radius: 15px;
@@ -81,15 +83,15 @@
         }
         .feedback {
             font-weight: bold;
-            color: #b30047;
+            font-size: 16px;
+            min-height: 28px;
             margin-top: 5px;
-            min-height: 24px;
         }
     </style>
 </head>
-<body>
+<body id="body-bg">
 
-    <div id="game-container">
+    <div id="game-container" id="container-box">
         <div class="header-tag" id="step-indicator">Bölüm 1 / 4</div>
         
         <div class="story-box" id="story-text">
@@ -99,7 +101,7 @@
         <div class="feedback" id="feedback-text"></div>
 
         <div class="choices" id="choices-container">
-            <!-- Butonlar buraya dinamik gelecéks -->
+            <!-- Butonlar -->
         </div>
     </div>
 
@@ -109,26 +111,26 @@
                 tag: "Bölüm 1: Tanışma Anı ⚽",
                 text: "TikTok'ta gezinirken Esila'nın postuna denk geldin. Skorun 11-11 bittiği bir FIFA maçıydı. DM'den ilk ne yazdıydın hatırlıyor musun?",
                 choices: [
-                    { text: "Selam, tanışabilir miyiz?", correct: false, feedback: "Yok artık, o kadar düz mü yazacağız kanka?" },
-                    { text: "11-11 maç mı biter halı saha mı bu?", correct: true, feedback: "Helal lan! O efsane açılışla her şey başladı 😄" },
-                    { text: "FIFA'da profesyonel misin?", correct: false, feedback: "Yanlış! Halı saha esprisini unuttun mu?" }
+                    { text: "Selam, tanışabilir miyiz?", correct: false, feedback: "❌ HATA! O kadar düz mü yazacaktın?" },
+                    { text: "11-11 maç mı biter halı saha mı bu?", correct: true, feedback: "✅ Doğru! O efsane açılışla her şey başladı 😄" },
+                    { text: "FIFA'da profesyonel misin?", correct: false, feedback: "❌ HATA! Halı saha esprisini unuttun mu?" }
                 ]
             },
             {
                 tag: "Bölüm 2: İç Espriler 🐴",
                 text: "Aranızda sürekli birbirinize takıldığınız, o efsaneleşmiş hitap şekliniz nedir?",
                 choices: [
-                    { text: "Kankacım", correct: false, feedback: "Hadi ya, o kadar da değil kanka :D" },
-                    { text: "Eşşek Cüce", correct: true, feedback: "İşte bu! Aranızdaki en tatlı hitap :)" },
-                    { text: "Güzelim", correct: false, feedback: "Bu da güzel ama aranızdaki o özel hitap bu değil!" }
+                    { text: "Kankacım", correct: false, feedback: "❌ HATA! O kadar da değil :D" },
+                    { text: "Eşşek", correct: true, feedback: "✅ Doğru! Aranızdaki en tatlı hitap :)" },
+                    { text: "Güzelim", correct: false, feedback: "❌ HATA! Bu değil!" }
                 ]
             },
             {
                 tag: "Bölüm 3: Uzak Mesafe Gerçeği 🌍",
                 text: "Şu an aranızda mesafeler var ve henüz yüz yüze gelmediniz. Peki bu durumu kafaya takıyor musunuz?",
                 choices: [
-                    { text: "Asla! Mesafeler sadece sayı, sevgi her şeyi yener ❤️", correct: true, feedback: "Kesinlikle öyle. Uzakta olması değerini daha da arttırıyor." },
-                    { text: "Biraz zor tabii ki", correct: false, feedback: "Zor ama sevgi her engeli aşar!" }
+                    { text: "Asla! Mesafeler sadece sayı, sevgi her şeyi yener ❤️", correct: true, feedback: "✅ Doğru! Uzakta olması değerini daha da arttırıyor." },
+                    { text: "Biraz zor tabii ki", correct: false, feedback: "❌ HATA! Sevgi her engeli aşar!" }
                 ]
             },
             {
@@ -146,8 +148,13 @@
             const step = steps[currentStep];
             document.getElementById('step-indicator').textContent = step.tag;
             document.getElementById('story-text').innerHTML = step.text;
-            document.getElementById('feedback-text').textContent = "";
+            document.getElementById('feedback-text ലേഖനം' || 'feedback-text').textContent = "";
             
+            // Renkleri sıfırla
+            document.body.style.background = "#1a0a10";
+            document.getElementById('game-container').style.background = "linear-gradient(to bottom, #ffb6c1, #ffe6e6)";
+            document.getElementById('game-container').style.borderColor = "#d63384";
+
             const choicesContainer = document.getElementById('choices-container');
             choicesContainer.innerHTML = "";
 
@@ -170,19 +177,35 @@
             feedbackEl.textContent = choice.feedback;
 
             if (choice.correct) {
+                // Doğru cevap: Yeşil tema
+                document.body.style.background = "#0b2612";
+                document.getElementById('game-container').style.background = "linear-gradient(to bottom, #d4edda, #c3e6cb)";
+                document.getElementById('game-container').style.borderColor = "#28a745";
+                feedbackEl.style.color = "#155724";
+
                 setTimeout(() => {
                     currentStep++;
                     renderStep();
-                }, 1500);
+                }, 1600);
+            } else {
+                // Yanlış cevap: Kırmızı hata teması
+                document.body.style.background = "#2b0a0a";
+                document.getElementById('game-container').style.background = "linear-gradient(to bottom, #f8d7da, #f5c6cb)";
+                document.getElementById('game-container').style.borderColor = "#dc3545";
+                feedbackEl.style.color = "#721c24";
             }
         }
 
         function showFinal() {
+            document.body.style.background = "#1a0a10";
+            document.getElementById('game-container').style.background = "linear-gradient(to bottom, #ffb6c1, #ffe6e6)";
+            document.getElementById('game-container').style.borderColor = "#d63384";
+
             document.getElementById('step-indicator').textContent = "Büyük Sürpriz ❤️";
             document.getElementById('story-text').innerHTML = `
                 Uzaklarda olman ve henüz buluşmamış olmamız hiçbir şeyi değiştirmez.<br><br>
                 <b>Asıl sürpriz şu:</b><br>
-                Bir gün hiç haber vermeden, ansızın kapında belireceğim ve o eşşek cüceye sarılacağım! Hazırlıklı ol Esila. Seni çok seviyorum! 🥰
+                Bir gün hiç haber vermeden, ansızın kapında belireceğim ve o eşşeğe sarılacağım! Hazırlıklı ol Esila. Seni çok seviyorum! 🥰
             `;
             document.getElementById('feedback-text').textContent = "";
             
@@ -192,7 +215,6 @@
             `;
         }
 
-        // Oyunu başlat
         renderStep();
     </script>
 </body>
