@@ -3,216 +3,1869 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>CAN ♥ ESİLA — Ultimate Love Game</title>
+<title>CAN ♥ ESİLA — Bir Maçla Başlayan Hikâye</title>
+
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05030b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-body{touch-action:none}
-#app{position:fixed;inset:0;overflow:hidden;background:#05030b}
-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-#hud{position:absolute;inset:0;pointer-events:none;z-index:5}
-.topbar{position:absolute;left:18px;right:18px;top:14px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:2px;text-shadow:0 0 18px rgba(255,80,145,.7)}
-.logo b{color:#ff5d98}
-.badge{padding:7px 11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(8,6,16,.55);backdrop-filter:blur(8px);font-size:12px}
-#dialogue{position:absolute;left:5%;right:5%;bottom:5%;min-height:145px;padding:18px 20px 34px;border:2px solid rgba(255,255,255,.7);border-radius:18px;background:linear-gradient(180deg,rgba(8,7,15,.83),rgba(3,3,8,.94));box-shadow:0 18px 60px rgba(0,0,0,.5),0 0 40px rgba(255,55,120,.09);backdrop-filter:blur(12px);display:none;pointer-events:auto;cursor:pointer}
-#speaker{font-weight:900;color:#ff8db8;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
-#text{font-size:clamp(14px,3.7vw,19px);line-height:1.6;white-space:pre-line}
-#next{position:absolute;right:18px;bottom:9px;color:#aaa;font-size:12px;animation:blink 1s infinite}
-#choices{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(540px,90vw);display:none;z-index:8}
-.choice{margin:9px 0;padding:14px 18px;border:1px solid rgba(255,255,255,.5);border-radius:14px;background:linear-gradient(180deg,rgba(28,16,35,.95),rgba(8,6,15,.95));box-shadow:0 8px 25px rgba(0,0,0,.35);font-weight:700;cursor:pointer;transition:.18s}
-.choice:hover,.choice:active{transform:translateY(-2px);border-color:#ff75a8;box-shadow:0 10px 35px rgba(255,50,120,.2)}
-#start,#finalOverlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(80,20,70,.22),transparent 38%),#05030b}
-.card{width:min(720px,92vw);padding:35px 25px}
-.heart{font-size:72px;color:#ff4f91;text-shadow:0 0 35px #ff2f75;animation:pulse 1.1s infinite}
-h1{margin:8px 0;font-size:clamp(34px,9vw,72px);letter-spacing:2px}
-.sub{color:#b9afbd;line-height:1.7}
-.btn{margin-top:25px;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:14px 28px;color:white;background:linear-gradient(180deg,#ff4d8f,#b92361);font-weight:900;letter-spacing:1px;box-shadow:0 10px 35px rgba(255,30,110,.25);cursor:pointer}
-.small{font-size:11px;color:#777;margin-top:14px}
-#touch{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:none;z-index:7;width:190px;height:110px;pointer-events:auto}
-.pad{position:absolute;width:58px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(10,8,17,.7);display:flex;align-items:center;justify-content:center;font-size:20px;backdrop-filter:blur(6px)}
-.up{left:66px}.left{left:0;top:50px}.down{left:66px;top:50px}.right{right:0;top:50px}
-#finalOverlay{display:none}
-.finalCard{max-height:88vh;overflow:auto;padding:25px;width:min(760px,92vw)}
-.finalCard h2{font-size:clamp(30px,8vw,58px);margin:10px 0;color:#ff82ae}
-.finalText{font-size:clamp(14px,3.7vw,19px);line-height:1.9;color:#eee}
-.memory{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
-.memory span{padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.04);font-size:12px}
-@keyframes blink{50%{opacity:.15}}@keyframes pulse{50%{transform:scale(1.12)}}
+:root{
+  --pink:#ff3f73;
+  --pink2:#ff7ca2;
+  --white:#fff;
+  --gray:#aaa;
+  --bg:#050505;
+  --panel:#000;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+  font-family:"Courier New",monospace;
+  touch-action:none;
+}
+
+button{
+  font:inherit;
+}
+
+#game{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:#000;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  display:none;
+  overflow:hidden;
+}
+
+.scene.on{
+  display:block;
+}
+
+/* ================= START ================= */
+
+#start{
+  background:
+    radial-gradient(circle at 50% 45%,#181818 0,#070707 38%,#000 75%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.startBox{
+  width:min(700px,90vw);
+  padding:28px;
+}
+
+.logoHeart{
+  color:var(--pink);
+  font-size:70px;
+  line-height:1;
+  animation:heartbeat 1.1s infinite;
+  text-shadow:0 0 20px #ff315f;
+}
+
+h1{
+  margin:18px 0 10px;
+  font-size:clamp(28px,8vw,62px);
+  letter-spacing:3px;
+}
+
+.startSub{
+  color:#888;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+.startButton,
+.restartButton{
+  color:#fff;
+  background:#000;
+  border:3px solid #fff;
+  padding:14px 30px;
+  cursor:pointer;
+}
+
+.startButton:active,
+.restartButton:active{
+  color:#000;
+  background:#fff;
+}
+
+/* ================= COMMON ================= */
+
+.sky{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,#252525 1px,transparent 2px),
+    radial-gradient(circle at 80% 15%,#fff 1px,transparent 2px),
+    radial-gradient(circle at 65% 35%,#777 1px,transparent 2px),
+    radial-gradient(circle at 35% 28%,#aaa 1px,transparent 2px),
+    linear-gradient(#080808,#020202);
+  background-size:150px 130px,190px 160px,230px 190px,170px 140px,auto;
+}
+
+.ground{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:35%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #121212 0 5px,
+      #090909 5px 10px
+    );
+  border-top:3px solid #292929;
+}
+
+/* ================= PIXEL CHARACTERS ================= */
+
+.char{
+  position:absolute;
+  width:82px;
+  height:138px;
+  bottom:34%;
+  z-index:4;
+  transition:left .75s ease, right .75s ease, opacity .7s ease;
+}
+
+.char .head{
+  position:absolute;
+  width:42px;
+  height:42px;
+  left:20px;
+  top:2px;
+  background:#f2c7aa;
+  border:3px solid #fff;
+  image-rendering:pixelated;
+}
+
+.char .body{
+  position:absolute;
+  left:14px;
+  top:45px;
+  width:54px;
+  height:58px;
+  border:3px solid #fff;
+}
+
+.char .leg{
+  position:absolute;
+  top:101px;
+  width:18px;
+  height:31px;
+  background:#222;
+  border:3px solid #fff;
+}
+
+.char .leg.a{left:17px}
+.char .leg.b{left:48px}
+
+/* Can */
+
+#canChar{
+  left:10%;
+}
+
+#canChar .hair{
+  position:absolute;
+  z-index:3;
+  left:16px;
+  top:-3px;
+  width:50px;
+  height:25px;
+  background:#101010;
+  border:3px solid #fff;
+  border-radius:50% 50% 20% 20%;
+}
+
+#canChar .body{
+  background:#254db5;
+}
+
+/* yüz */
+
+.faceEye{
+  position:absolute;
+  z-index:5;
+  width:5px;
+  height:7px;
+  background:#111;
+  top:20px;
+}
+
+.eye1{left:31px}
+.eye2{left:47px}
+
+/* Esila */
+
+#esilaChar{
+  left:76%;
+  opacity:0;
+}
+
+#esilaChar .hair{
+  position:absolute;
+  z-index:2;
+  left:10px;
+  top:-7px;
+  width:62px;
+  height:68px;
+  background:#151515;
+  border:3px solid #fff;
+  border-radius:50%;
+}
+
+#esilaChar .body{
+  left:9px;
+  width:64px;
+  height:67px;
+  top:45px;
+  background:#8e2c58;
+  border-radius:18px 18px 4px 4px;
+}
+
+#esilaChar .leg{
+  top:106px;
+}
+
+/* ================= DIALOGUE ================= */
+
+.dialogue{
+  position:absolute;
+  z-index:20;
+  left:4%;
+  right:4%;
+  bottom:3%;
+  min-height:145px;
+  background:#000;
+  border:3px solid #fff;
+  padding:17px 18px 28px;
+  cursor:pointer;
+}
+
+.speaker{
+  color:var(--pink2);
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.dialogueText{
+  white-space:pre-line;
+  line-height:1.65;
+  font-size:clamp(14px,3.7vw,19px);
+}
+
+.next{
+  position:absolute;
+  right:12px;
+  bottom:7px;
+  color:#aaa;
+  animation:blink 1s infinite;
+}
+
+/* ================= CHAT ================= */
+
+#chat{
+  background:#101010;
+}
+
+.phone{
+  position:absolute;
+  inset:6%;
+  border:4px solid #fff;
+  background:#070707;
+  overflow:hidden;
+}
+
+.phoneTop{
+  height:50px;
+  border-bottom:3px solid #fff;
+  display:flex;
+  align-items:center;
+  padding:0 15px;
+  color:#ff7ca2;
+  font-weight:bold;
+}
+
+.messages{
+  position:absolute;
+  left:12px;
+  right:12px;
+  top:65px;
+  bottom:70px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.msg{
+  max-width:80%;
+  padding:10px;
+  border:2px solid #777;
+  line-height:1.4;
+}
+
+.msg.can{
+  align-self:flex-end;
+  border-color:#4770ff;
+}
+
+.msg.esila{
+  align-self:flex-start;
+  border-color:#ff6b9d;
+}
+
+.chatContinue{
+  position:absolute;
+  bottom:15px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#888;
+}
+
+/* ================= CHOICES ================= */
+
+#choices{
+  background:#000;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.choiceTitle{
+  color:#ff7ca2;
+  margin-bottom:20px;
+}
+
+.choice{
+  width:min(360px,86vw);
+  border:2px solid #fff;
+  padding:13px;
+  margin:5px;
+  cursor:pointer;
+}
+
+.choice:active{
+  background:#fff;
+  color:#000;
+}
+
+/* ================= PRINCESS ================= */
+
+#castle{
+  background:
+    linear-gradient(#070711,#09050d 55%,#120712);
+}
+
+.moon{
+  position:absolute;
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:#eee;
+  right:12%;
+  top:10%;
+  box-shadow:0 0 35px #fff;
+}
+
+.castle{
+  position:absolute;
+  bottom:30%;
+  left:50%;
+  transform:translateX(-50%);
+  width:270px;
+  height:180px;
+  background:#161616;
+  border:4px solid #777;
+}
+
+.tower{
+  position:absolute;
+  bottom:0;
+  width:65px;
+  height:220px;
+  background:#111;
+  border:4px solid #777;
+}
+
+.t1{left:-25px}
+.t2{right:-25px}
+
+.flag{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  color:#ff315f;
+}
+
+#castle .dialogue{
+  display:none;
+}
+
+/* ================= MINI GAME ================= */
+
+#mini{
+  background:#050505;
+}
+
+.miniTitle{
+  position:absolute;
+  top:14px;
+  left:0;
+  right:0;
+  text-align:center;
+  z-index:10;
+  color:#ff7ca2;
+}
+
+#arena{
+  position:absolute;
+  left:6%;
+  right:6%;
+  top:12%;
+  bottom:22%;
+  border:3px solid #fff;
+  overflow:hidden;
+  background:
+    radial-gradient(circle,#181818 1px,transparent 2px);
+  background-size:30px 30px;
+}
+
+#heart{
+  position:absolute;
+  width:24px;
+  height:24px;
+  background:#ff315f;
+  transform:rotate(45deg);
+  left:8%;
+  top:80%;
+  box-shadow:0 0 18px #ff315f;
+}
+
+#heart:before,
+#heart:after{
+  content:"";
+  position:absolute;
+  width:24px;
+  height:24px;
+  background:#ff315f;
+  border-radius:50%;
+}
+
+#heart:before{left:-12px}
+#heart:after{top:-12px}
+
+.collect{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#ff7ca2;
+  transform:rotate(45deg);
+  box-shadow:0 0 12px #ff7ca2;
+}
+
+.collect:before,
+.collect:after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#ff7ca2;
+  border-radius:50%;
+}
+
+.collect:before{left:-9px}
+.collect:after{top:-9px}
+
+.enemy{
+  position:absolute;
+  width:26px;
+  height:26px;
+  background:#eee;
+  transform:rotate(45deg);
+  box-shadow:0 0 10px #fff;
+}
+
+.score{
+  position:absolute;
+  right:10px;
+  top:10px;
+  border:2px solid #fff;
+  padding:6px 9px;
+  font-size:12px;
+  z-index:15;
+}
+
+.mobilePad{
+  position:absolute;
+  bottom:13px;
+  left:50%;
+  transform:translateX(-50%);
+  width:190px;
+  height:110px;
+  z-index:20;
+}
+
+.pad{
+  position:absolute;
+  width:58px;
+  height:45px;
+  background:#080808;
+  border:2px solid #777;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  border-radius:4px;
+}
+
+.pad:active{
+  background:#fff;
+  color:#000;
+}
+
+.pup{left:66px;top:0}
+.pleft{left:0;top:50px}
+.pdown{left:66px;top:50px}
+.pright{right:0;top:50px}
+
+/* ================= MONSTER ================= */
+
+#monster{
+  background:
+    radial-gradient(circle at 50% 40%,#321018,#050505 65%);
+}
+
+.monsterArt{
+  position:absolute;
+  left:50%;
+  top:26%;
+  transform:translateX(-50%);
+  width:130px;
+  height:130px;
+  background:#201010;
+  border:5px solid #fff;
+  border-radius:50%;
+  box-shadow:0 0 35px #ff315f;
+}
+
+.monsterEye{
+  position:absolute;
+  width:20px;
+  height:28px;
+  background:#fff;
+  top:38px;
+}
+
+.me1{left:30px}
+.me2{right:30px}
+
+.monsterMouth{
+  position:absolute;
+  left:30px;
+  right:30px;
+  bottom:28px;
+  height:25px;
+  border-bottom:5px solid #ff315f;
+}
+
+/* ================= STARS ================= */
+
+#stars{
+  background:
+    radial-gradient(circle at 50% 50%,#171727,#020204 70%);
+}
+
+.starField{
+  position:absolute;
+  inset:0;
+}
+
+.bigStar{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#fff;
+  box-shadow:0 0 14px #fff;
+  border-radius:50%;
+}
+
+.starInfo{
+  position:absolute;
+  top:7%;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#aaa;
+}
+
+/* ================= FINAL ================= */
+
+#final{
+  background:
+    radial-gradient(circle at 50% 45%,#18080f,#000 70%);
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+
+.finalInner{
+  width:min(680px,90vw);
+  animation:fadein 2s ease;
+}
+
+.finalHeart{
+  color:#ff315f;
+  font-size:75px;
+  text-shadow:0 0 30px #ff315f;
+  animation:heartbeat 1s infinite;
+}
+
+.finalText{
+  font-size:clamp(15px,4vw,22px);
+  line-height:1.9;
+}
+
+.signature{
+  margin-top:20px;
+  color:#ff7ca2;
+}
+
+#restart{
+  margin-top:25px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+@keyframes heartbeat{
+  50%{transform:scale(1.18)}
+}
+
+@keyframes fadein{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(min-width:700px){
+  .char{
+    transform:scale(1.2);
+  }
+}
+
 </style>
 </head>
+
 <body>
-<div id="app">
-<canvas id="game"></canvas>
 
-<div id="hud">
-  <div class="topbar">
-    <div class="logo">CAN <b>♥</b> ESİLA</div>
-    <div class="badge" id="chapter">BÖLÜM 1</div>
-  </div>
-  <div id="dialogue">
-    <div id="speaker"></div><div id="text"></div><div id="next">DOKUN / TIKLA ▾</div>
-  </div>
-  <div id="choices">
-    <div class="choice" data-c="1">❤️ Seni özledim.</div>
-    <div class="choice" data-c="2">✨ Seni bulduğuma mutluyum.</div>
-    <div class="choice" data-c="3">💌 Sana bir şey söylemek istiyorum.</div>
-  </div>
-  <div id="touch">
-    <div class="pad up" data-d="up">▲</div><div class="pad left" data-d="left">◀</div>
-    <div class="pad down" data-d="down">▼</div><div class="pad right" data-d="right">▶</div>
-  </div>
-</div>
+<div id="game">
 
-<div id="start">
- <div class="card">
-   <div class="heart">♥</div>
-   <div style="color:#ff8bb6;letter-spacing:4px;font-size:11px;font-weight:800">ÖZEL BÖLÜM</div>
-   <h1>CAN ♥ ESİLA</h1>
-   <div class="sub">Bir FIFA maçıyla başlayan,<br>bir “ahahahaha” ile değişen hikâye.</div>
-   <button class="btn" id="startBtn">HİKÂYEYİ BAŞLAT →</button>
-   <div class="small">Telefonu yatay kullanırsan en iyi deneyimi alırsın.</div>
- </div>
-</div>
+<!-- ================= START ================= -->
 
-<div id="finalOverlay">
- <div class="finalCard">
-   <div class="heart" style="font-size:55px">♥</div>
-   <div style="color:#ff8bb6;letter-spacing:3px;font-size:11px">OYUN TAMAMLANDI</div>
-   <h2>Can ♥ Esila</h2>
-   <div class="finalText">
-    <p>Her şey bir FIFA maçının altında yazılan küçük bir mesajla başladı.</p>
-    <p><b>“Halısaha maçı mı bu 11'e 11 ne?”</b></p>
-    <p>Sonra sen cevap verdin...</p>
-    <p><b>“AHHAHAHAHAHA”</b></p>
-    <p>O an bunun hayatımın en güzel tesadüflerinden biri olacağını bilmiyordum.</p>
-    <div class="memory">
-      <span>⚽ İlk Maç</span><span>💬 İlk Mesaj</span><span>😂 İlk Kahkaha</span><span>❤️ Biz</span>
+<section id="start" class="scene on">
+
+  <div class="startBox">
+
+    <div class="logoHeart">♥</div>
+
+    <h1>SANA GİDEN YOL</h1>
+
+    <div class="startSub">
+      Bir FIFA maçı.<br>
+      Bir mesaj.<br>
+      Bir "ahahahaha".<br><br>
+
+      Ve başlayan bir hikâye.
     </div>
-    <p>İyi ki o gün sana yazmışım.<br>İyi ki sen cevap vermişsin.</p>
-    <p><b style="color:#ff8db8">Seni çok seviyorum, Esila. ❤️</b></p>
-    <p style="color:#aaa">— Can</p>
-   </div>
-   <button class="btn" id="restart">BAŞTAN OYNA ↻</button>
- </div>
+
+    <button class="startButton" id="startBtn">
+      BAŞLA
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- ================= WORLD ================= -->
+
+<section id="world" class="scene">
+
+  <div class="sky"></div>
+  <div class="ground"></div>
+
+  <!-- CAN -->
+
+  <div id="canChar" class="char">
+
+    <div class="hair"></div>
+    <div class="head"></div>
+
+    <div class="faceEye eye1"></div>
+    <div class="faceEye eye2"></div>
+
+    <div class="body"></div>
+
+    <div class="leg a"></div>
+    <div class="leg b"></div>
+
+  </div>
+
+
+  <!-- ESİLA -->
+
+  <div id="esilaChar" class="char">
+
+    <div class="hair"></div>
+    <div class="head"></div>
+
+    <div class="faceEye eye1"></div>
+    <div class="faceEye eye2"></div>
+
+    <div class="body"></div>
+
+    <div class="leg a"></div>
+    <div class="leg b"></div>
+
+  </div>
+
+
+  <div id="worldDialogue"
+       class="dialogue"
+       style="display:none">
+
+    <div class="speaker"></div>
+    <div class="dialogueText"></div>
+
+    <div class="next">▼</div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CHAT ================= -->
+
+<section id="chat" class="scene">
+
+  <div class="phone">
+
+    <div class="phoneTop">
+      💬 Mesajlar
+    </div>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="chatContinue">
+      Ekrana dokun
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CHOICES ================= -->
+
+<section id="choices" class="scene">
+
+  <div class="choiceTitle">
+    Esila sana bakıyor...
+  </div>
+
+  <div class="choice"
+       data-choice="1">
+    Seni özledim.
+  </div>
+
+  <div class="choice"
+       data-choice="2">
+    Seni bulduğuma mutluyum.
+  </div>
+
+  <div class="choice"
+       data-choice="3">
+    Sana bir şey söylemek istiyorum.
+  </div>
+
+</section>
+
+
+<!-- ================= CASTLE ================= -->
+
+<section id="castle" class="scene">
+
+  <div class="moon"></div>
+
+  <div class="castle">
+
+    <div class="tower t1"></div>
+    <div class="tower t2"></div>
+
+    <div class="flag">♥</div>
+
+  </div>
+
+  <div id="princeCan"
+       class="char"
+       style="left:10%;bottom:31%">
+
+    <div class="hair"></div>
+    <div class="head"></div>
+    <div class="faceEye eye1"></div>
+    <div class="faceEye eye2"></div>
+    <div class="body" style="background:#294fae"></div>
+    <div class="leg a"></div>
+    <div class="leg b"></div>
+
+  </div>
+
+  <div id="princessEsila"
+       class="char"
+       style="left:75%;bottom:31%">
+
+    <div class="hair"></div>
+    <div class="head"></div>
+    <div class="faceEye eye1"></div>
+    <div class="faceEye eye2"></div>
+    <div class="body"
+         style="background:#982c5b"></div>
+    <div class="leg a"></div>
+    <div class="leg b"></div>
+
+  </div>
+
+  <div id="castleDialogue"
+       class="dialogue">
+
+    <div class="speaker"></div>
+    <div class="dialogueText"></div>
+
+    <div class="next">▼</div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= MONSTER ================= -->
+
+<section id="monster" class="scene">
+
+  <div class="monsterArt">
+
+    <div class="monsterEye me1"></div>
+    <div class="monsterEye me2"></div>
+
+    <div class="monsterMouth"></div>
+
+  </div>
+
+  <div id="monsterDialogue"
+       class="dialogue">
+
+    <div class="speaker">
+      CANAVAR
+    </div>
+
+    <div class="dialogueText">
+      Prensesi almak istiyorsan...
+      önce beni geçmelisin.
+    </div>
+
+    <div class="next">▼</div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= MINI GAME ================= -->
+
+<section id="mini" class="scene">
+
+  <div class="miniTitle">
+    ❤️ ESİLA'YA ULAŞ
+  </div>
+
+  <div class="score" id="score">
+    Kalp: 0 / 12
+  </div>
+
+  <div id="arena">
+
+    <div id="heart"></div>
+
+  </div>
+
+
+  <div class="mobilePad">
+
+    <div class="pad pup" data-dir="up">▲</div>
+
+    <div class="pad pleft" data-dir="left">◀</div>
+
+    <div class="pad pdown" data-dir="down">▼</div>
+
+    <div class="pad pright" data-dir="right">▶</div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= STARS ================= -->
+
+<section id="stars" class="scene">
+
+  <div class="starInfo">
+    Birlikte bütün yıldızları topla. ⭐
+  </div>
+
+  <div id="starField"
+       class="starField"></div>
+
+  <div id="starScore"
+       class="score">
+    Yıldız: 0 / 8
+  </div>
+
+  <div id="starHeart"
+       style="
+        position:absolute;
+        width:24px;
+        height:24px;
+        background:#ff315f;
+        transform:rotate(45deg);
+        left:50%;
+        top:75%;
+        box-shadow:0 0 20px #ff315f;
+       ">
+  </div>
+
+  <div class="mobilePad">
+
+    <div class="pad pup" data-star="up">▲</div>
+    <div class="pad pleft" data-star="left">◀</div>
+    <div class="pad pdown" data-star="down">▼</div>
+    <div class="pad pright" data-star="right">▶</div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= FINAL ================= -->
+
+<section id="final" class="scene">
+
+  <div class="finalInner">
+
+    <div class="finalHeart">♥</div>
+
+    <div class="finalText">
+
+      <p>
+        Her şey bir FIFA maçının<br>
+        altında yazılan küçük bir mesajla başladı.
+      </p>
+
+      <p>
+        <b>
+          "Halısaha maçı mı bu 11'e 11 ne?"
+        </b>
+      </p>
+
+      <p>
+        Sonra sen cevap verdin...
+      </p>
+
+      <p>
+        <b>"ahahahaha"</b>
+      </p>
+
+      <p>
+        O an bunun hayatımın<br>
+        en güzel tesadüflerinden biri<br>
+        olacağını bilmiyordum.
+      </p>
+
+      <p>
+        Bugün birlikte hayaller kuruyoruz.
+      </p>
+
+      <p>
+        Bazen sen prenses oluyorsun,<br>
+        ben prens olup seni canavardan kurtarıyorum.
+      </p>
+
+      <p>
+        Ve biliyorum...
+      </p>
+
+      <p>
+        <b>
+          Daha oynayacağımız<br>
+          çok bölüm var.
+        </b>
+      </p>
+
+      <p>
+        <b>
+          İyi ki o gün sana yazmışım.<br>
+          İyi ki sen cevap vermişsin.
+        </b>
+      </p>
+
+      <p>
+        <b>
+          Seni çok seviyorum, Esila. ❤️
+        </b>
+      </p>
+
+    </div>
+
+    <div class="signature">
+      — Can
+    </div>
+
+    <div class="signature">
+      ESİLA ❤️ CAN
+    </div>
+
+    <button class="restartButton"
+            id="restart">
+      TEKRAR OYNA
+    </button>
+
+  </div>
+
+</section>
+
 </div>
-</div>
+
 
 <script>
-const C=document.getElementById('game'),X=C.getContext('2d');
-let W,H,DPR,scene='start',step=0,typing=false,timer=null,full='',speaker='';
-let particles=[],keys={},touchDir=null,choice=1,hearts=0,stars=0;
-let player={x:.12,y:.74}, targets=[], starTargets=[];
-const colors={pink:'#ff4f91',pink2:'#ff8db8',purple:'#8d4dff',blue:'#4f83ff',gold:'#ffd56a'};
 
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;C.width=W*DPR;C.height=H*DPR;C.style.width=W+'px';C.style.height=H+'px';X.setTransform(DPR,0,0,DPR,0,0)}
-addEventListener('resize',resize);resize();
+/*
+====================================================
+ CAN ♥ ESİLA
+ "Bir Maçla Başlayan Hikâye"
+====================================================
+*/
 
-function rand(a,b){return a+Math.random()*(b-a)}
-function burst(x,y,n=16,col=colors.pink){
- for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-2,2),vy:rand(-3,1),life:rand(30,65),c:col,s:rand(1,3)})
+/* ---------- SAHNE SİSTEMİ ---------- */
+
+const scenes = {
+
+ start: document.getElementById("start"),
+ world: document.getElementById("world"),
+ chat: document.getElementById("chat"),
+ choices: document.getElementById("choices"),
+ castle: document.getElementById("castle"),
+ monster: document.getElementById("monster"),
+ mini: document.getElementById("mini"),
+ stars: document.getElementById("stars"),
+ final: document.getElementById("final")
+
+};
+
+let currentScene = "start";
+
+function go(scene){
+
+ Object.values(scenes).forEach(s=>{
+   s.classList.remove("on");
+ });
+
+ scenes[scene].classList.add("on");
+
+ currentScene = scene;
+
 }
-function particlesDraw(){
- for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;X.globalAlpha=Math.max(0,p.life/65);X.fillStyle=p.c;X.fillRect(p.x,p.y,p.s,p.s);if(p.life<=0)particles.splice(i,1)}
- X.globalAlpha=1;
+
+
+/* ---------- TİP YAZISI ---------- */
+
+let typing = false;
+let typingTimer = null;
+let currentFullText = "";
+let dialogueCallback = null;
+
+function typeText(element,text,speakerName,callback){
+
+ clearInterval(typingTimer);
+
+ typing = true;
+
+ currentFullText = text;
+
+ dialogueCallback = callback;
+
+ element.parentElement.querySelector(".speaker").textContent =
+ speakerName || "";
+
+ element.textContent = "";
+
+ let i=0;
+
+ typingTimer=setInterval(()=>{
+
+   if(i < text.length){
+
+     element.textContent += text[i];
+
+     i++;
+
+   }else{
+
+     clearInterval(typingTimer);
+
+     typing=false;
+
+   }
+
+ },24);
+
 }
-function bgSky(night=1){
- let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,night?'#07091b':'#3a1740');g.addColorStop(.6,night?'#12091e':'#8b3e5b');g.addColorStop(1,'#09050e');X.fillStyle=g;X.fillRect(0,0,W,H);
- for(let i=0;i<75;i++){let x=(i*97)%W,y=(i*53)%Math.max(1,H*.65);X.fillStyle=i%7===0?'#fff':'rgba(255,255,255,.5)';X.fillRect(x,y, i%7===0?2:1,i%7===0?2:1)}
-}
-function ground(){X.fillStyle='#09070d';X.fillRect(0,H*.72,W,H*.28);for(let x=0;x<W;x+=24){X.fillStyle=x%48?'#11101a':'#16131e';X.fillRect(x,H*.72,18,H*.28)}}
-function person(x,y,kind='can',princess=false,scale=1,pose=0){
- x*=W;y*=H;let s=Math.min(W/900,H/700)*scale;X.save();X.translate(x,y);X.scale(s,s);
- // shadow
- X.fillStyle='rgba(0,0,0,.35)';X.beginPath();X.ellipse(0,88,35,8,0,0,Math.PI*2);X.fill();
- // legs
- X.fillStyle=princess?'#25254a':'#20243a';X.fillRect(-22,48,15,38);X.fillRect(7,48,15,38);
- X.fillStyle='#11131e';X.fillRect(-26,81,23,7);X.fillRect(5,81,23,7);
- // body
- X.fillStyle=kind==='can'?(princess?'#294fae':'#2460b8'):(princess?'#982c72':'#8b2d62');
- X.fillRect(-31,-8,62,62);X.fillStyle='rgba(255,255,255,.12)';X.fillRect(-25,0,50,7);
- // arms
- X.fillStyle=kind==='can'?(princess?'#d7a27f':'#e7b38f'):'#efbd9d';
- X.fillRect(-43,0,12,48);X.fillRect(31,0,12,48);
- // face
- X.fillStyle='#f1c5a8';X.fillRect(-24,-48,48,43);
- // hair / hijab
- if(kind==='can'){
-   X.fillStyle='#17131b';X.fillRect(-27,-54,54,17);X.fillRect(-25,-62,45,13);X.fillRect(-10,-68,28,9);
- }else{
-   X.fillStyle=princess?'#5d274f':'#4a1f40';
-   X.beginPath();X.arc(0,-35,34,0,Math.PI*2);X.fill();
-   X.fillRect(-34,-39,68,42);
-   X.fillStyle=princess?'#c98ba8':'#d7a0b7';X.beginPath();X.arc(0,-45,29,0,Math.PI*2);X.fill();
-   X.fillStyle='#efc4aa';X.fillRect(-20,-43,40,31);
-   X.fillStyle=princess?'#7b355f':'#5a2749';X.fillRect(-31,-50,62,15);X.fillRect(-35,-38,10,35);X.fillRect(25,-38,10,35);
+
+
+function dialogueClick(element){
+
+ if(typing){
+
+   clearInterval(typingTimer);
+
+   element.textContent=currentFullText;
+
+   typing=false;
+
+   return;
+
  }
- // eyes
- X.fillStyle='#241824';X.fillRect(-13,-30,4,5);X.fillRect(9,-30,4,5);
- if(pose===1){X.fillStyle='#fff';X.fillRect(-9,12,18,4)}
- if(princess){X.fillStyle='#ffd56a';X.fillRect(-20,-69,40,5);X.fillRect(-14,-76,5,8);X.fillRect(9,-76,5,8)}
- X.restore();
-}
-function castle(){
- bgSky(1);
- // moon
- X.fillStyle='#fff3d0';X.beginPath();X.arc(W*.78,H*.18,55,0,Math.PI*2);X.fill();
- X.fillStyle='rgba(255,255,255,.18)';X.beginPath();X.arc(W*.78,H*.18,75,0,Math.PI*2);X.fill();
- // castle
- let cx=W*.5,base=H*.72;X.fillStyle='#1b1724';X.fillRect(cx-145,base-150,290,150);
- for(let dx of [-135,105]){X.fillStyle='#13111c';X.fillRect(cx+dx,base-220,55,220);X.fillStyle='#ff5d98';X.fillRect(cx+dx+8,base-180,39,5)}
- X.fillStyle='#292337';X.fillRect(cx-35,base-75,70,75);X.fillStyle='#ffb0cc';X.fillRect(cx-7,base-65,14,25);
- X.fillStyle='#ff4f91';X.beginPath();X.moveTo(cx,base-245);X.lineTo(cx+32,base-225);X.lineTo(cx,base-205);X.fill();
-}
-function drawScene(){
- X.clearRect(0,0,W,H);
- if(scene==='world'){bgSky(1);ground();person(.18,.71,'can',false,1.05);person(.79,.71,'esila',false,1.05)}
- else if(scene==='chat'){X.fillStyle='#0c0a11';X.fillRect(0,0,W,H);X.fillStyle='#17111d';X.fillRect(W*.08,H*.06,W*.84,H*.84);X.fillStyle='#ff5d98';X.fillRect(W*.08,H*.06,W*.84,54);let ys=H*.25;chatBub('can','Halısaha maçı mı bu 11’e 11 ne?',W*.58,ys);chatBub('esila','AHHAHAHAHAHA',W*.42,ys+75);chatBub('can','Sen neden gülüyorsun ya 😂',W*.58,ys+150);chatBub('esila','Çünkü çok komik yazmışsın',W*.42,ys+225)}
- else if(scene==='castle'){castle();person(.24,.70,'can',true,1.05);person(.76,.70,'esila',true,1.05)}
- else if(scene==='monster'){bgSky(1);X.fillStyle='#160816';X.fillRect(0,H*.55,W,H*.45);monster();person(.22,.73,'can',true,.8);person(.78,.73,'esila',true,.8)}
- else if(scene==='mini'){bgSky(1);ground();gameArena(false)}
- else if(scene==='stars'){bgSky(1);starsDraw()}
- else {bgSky(1);ground();person(.38,.71,'can',false,.9);person(.62,.71,'esila',false,.9)}
- particlesDraw();requestAnimationFrame(drawScene);
-}
-function chatBub(w,t,x,y){let width=Math.min(W*.5,330),h=48;X.fillStyle=w==='can'?'#17418a':'#7e315d';X.beginPath();X.roundRect(x-width/2,y,width,h,12);X.fill();X.fillStyle='#fff';X.font='13px system-ui';X.fillText(t,x-width/2+12,y+29)}
-function monster(){let x=W*.5,y=H*.34;X.fillStyle='#1b0d25';X.beginPath();X.arc(x,y,105,0,Math.PI*2);X.fill();X.strokeStyle='#ff315f';X.lineWidth=5;X.stroke();X.fillStyle='#ff315f';X.fillRect(x-45,y-25,24,30);X.fillRect(x+21,y-25,24,30);X.fillStyle='#08040d';X.fillRect(x-38,y+35,76,8);X.fillStyle='#ff8db8';X.font='900 18px system-ui';X.textAlign='center';X.fillText('AYRILIK CANAVARI',x,y+135);X.textAlign='left')}
-function gameArena(starMode){X.strokeStyle='rgba(255,255,255,.3)';X.strokeRect(W*.08,H*.12,W*.84,H*.55);let p=starMode?{x:player.x,y:player.y}:player;X.fillStyle='#ff4f91';heartShape(p.x*W,p.y*H,12);(starMode?starTargets:targets).forEach((t,i)=>{X.fillStyle=starMode?'#ffd56a':'#ff8db8';if(starMode)star(t.x*W,t.y*H,9);else heartShape(t.x*W,t.y*H,7)})}
-function heartShape(x,y,r){X.save();X.translate(x,y);X.rotate(Math.PI/4);X.fillRect(-r,-r,r*2,r*2);X.beginPath();X.arc(-r,0,r,0,Math.PI*2);X.arc(0,-r,r,0,Math.PI*2);X.fill();X.restore()}
-function star(x,y,r){X.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:r*.42;X.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}X.closePath();X.fill()}
-function starsDraw(){gameArena(true);X.fillStyle='#fff';X.font='900 15px system-ui';X.fillText('Yıldızlar: '+stars+' / 8',W*.08,H*.09)}
-function move(d){let sp=.018;if(d==='up')player.y-=sp;if(d==='down')player.y+=sp;if(d==='left')player.x-=sp;if(d==='right')player.x+=sp;player.x=Math.max(.1,Math.min(.9,player.x));player.y=Math.max(.16,Math.min(.66,player.y));checkTargets()}
-function checkTargets(){let arr=scene==='stars'?starTargets:targets;for(let i=arr.length-1;i>=0;i--){if(Math.hypot(player.x-arr[i].x,player.y-arr[i].y)<.045){let t=arr.splice(i,1)[0];burst(t.x*W,t.y*H,14,scene==='stars'?colors.gold:colors.pink);if(scene==='stars')stars++;else hearts++;updateBadge();if((scene==='stars'&&stars>=8)||(scene==='mini'&&hearts>=12)){setTimeout(()=>scene==='mini'?startStars():showFinal(),650)}}}}
-function updateBadge(){document.getElementById('chapter').textContent=scene==='mini'?`KALPLER ${hearts}/12`:scene==='stars'?`YILDIZLAR ${stars}/8`:`BÖLÜM ${scene==='world'?1:scene==='chat'?2:scene==='castle'?4:scene==='monster'?5:6}`}
 
-function typeLine(s,t,cb){clearInterval(timer);typing=true;speaker=s;full=t;document.getElementById('speaker').textContent=s;document.getElementById('text').textContent='';let i=0;document.getElementById('dialogue').style.display='block';timer=setInterval(()=>{document.getElementById('text').textContent+=t[i++];if(i>=t.length){clearInterval(timer);typing=false}},22);next=cb}
-let next=null;
-function advance(){if(typing){clearInterval(timer);document.getElementById('text').textContent=full;typing=false;return}if(next){let f=next;next=null;f()}}
-document.getElementById('dialogue').onclick=advance;
+ if(dialogueCallback){
+
+   const cb=dialogueCallback;
+
+   dialogueCallback=null;
+
+   cb();
+
+ }
+
+}
+
+
+/* ---------- BAŞLANGIÇ ---------- */
+
+document.getElementById("startBtn")
+.addEventListener("click",()=>{
+
+ go("world");
+
+ startWorld();
+
+});
+
+
+/* ---------- DÜNYA ---------- */
+
+const worldDialogue =
+document.getElementById("worldDialogue");
+
+const worldText =
+worldDialogue.querySelector(".dialogueText");
+
+const worldSpeaker =
+worldDialogue.querySelector(".speaker");
 
 const worldLines=[
-['Can','Telefonuna bakıyorsun...'],['','Bir FIFA videosu karşına çıkıyor.'],['Can',"Halısaha maçı mı bu 11'e 11 ne?"],['','Mesaj gönderildi.'],['Esila','AHHAHAHAHAHA'],['Can','İşte o an bilmiyordun...'],['','Bazen bütün hikâyeler büyük olaylarla başlamaz.'],['','Bazen sadece bir “ahahahaha” yeter.']
-];
-function startWorld(){scene='world';step=0;showWorld()}
-function showWorld(){if(step>=worldLines.length){scene='chat';document.getElementById('dialogue').style.display='none';setTimeout(startChat,400);return}let l=worldLines[step++];typeLine(l[0],l[1],showWorld)}
-function startChat(){step=0;document.getElementById('chapter').textContent='BÖLÜM 2';setTimeout(()=>{document.getElementById('dialogue').style.display='none'},0)}
-// Chat scene uses its own timed reveal, then choices.
-function chatProgress(){if(scene!=='chat')return;let lines=[['Can','Halısaha maçı mı bu 11’e 11 ne?'],['Esila','AHHAHAHAHAHA'],['Can','Sen neden gülüyorsun ya 😂'],['Esila','Çünkü çok komik yazmışsın'],['Can','Daha yeni tanıştık ama dalga geçmeye başladın'],['Esila','Belki alışmışımdır sana'],['Can','Belki ben de alışırım sana'],['Esila','Belki...']];if(step>=lines.length){document.getElementById('choices').style.display='block';return}let l=lines[step++];typeLine(l[0],l[1],()=>setTimeout(chatProgress,350))}
-document.getElementById('startBtn').onclick=()=>{document.getElementById('start').style.display='none';startWorld();setTimeout(()=>{document.getElementById('dialogue').style.display='block'},200)}
-document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{choice=+b.dataset.c;document.getElementById('choices').style.display='none';scene='castle';step=0;castleStart()})
-function castleStart(){let lines=choice===1?[['Esila','Beni özledin mi?'],['Can','Hem de çok.'],['Esila','O zaman beni kurtarmaya gel prensim. ❤️']]:choice===2?[['Esila','Ben de seni bulduğuma mutluyum.'],['Can','O zaman bir maceraya çıkalım.'],['Esila','Hadi prensim.']]:[['Can','Sana söylemek istediğim şey şu...'],['Can','Ne olursa olsun yanında olacağım.'],['Esila','O zaman beni kurtarmaya gel.']];lines.push(['','Bir zamanlar uzak bir krallıkta iki kişi vardı.'],['Can','Korkma. Seni kurtaracağım.'],['','Macera başladı.']);if(step>=lines.length){scene='monster';document.getElementById('dialogue').style.display='block';document.getElementById('speaker').textContent='AYRILIK CANAVARI';document.getElementById('text').textContent='Prensesi almak istiyorsan... önce beni geçmelisin.';return}let l=lines[step++];typeLine(l[0],l[1],castleStart)}
-document.getElementById('restart').onclick=()=>location.reload();
-function startMonster(){scene='monster';updateBadge()}
-document.getElementById('touch').querySelectorAll('.pad').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();move(b.dataset.d)}));
-addEventListener('keydown',e=>{let m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(m)move(m)});
-addEventListener('pointerdown',e=>{if(scene==='monster'){scene='mini';document.getElementById('dialogue').style.display='none';startMini()}});
-function startMini(){scene='mini';hearts=0;player={x:.12,y:.62};targets=[];for(let i=0;i<12;i++)targets.push({x:rand(.14,.88),y:rand(.18,.62)});document.getElementById('touch').style.display='block';updateBadge()}
-function startStars(){scene='stars';stars=0;player={x:.5,y:.62};starTargets=[];for(let i=0;i<8;i++)starTargets.push({x:rand(.12,.88),y:rand(.18,.62)});document.getElementById('touch').style.display='block';updateBadge()}
-function showFinal(){scene='final';document.getElementById('touch').style.display='none';document.getElementById('dialogue').style.display='none';document.getElementById('finalOverlay').style.display='flex';for(let i=0;i<80;i++)burst(rand(0,W),H,1,i%2?colors.pink:colors.gold)}
 
-setInterval(()=>{if(scene==='chat'&&document.getElementById('dialogue').style.display!=='block')chatProgress()},600);
-setInterval(()=>{if(scene==='world'||scene==='castle'){}},1000);
-drawScene();
+ ["Can","Telefonuna bakıyorsun..."],
+
+ ["Can","Bir FIFA videosu karşına çıkıyor."],
+
+ ["","Ekranda 11'e 11 bir maç."],
+
+ ["Can","Halısaha maçı mı bu 11'e 11 ne?"],
+
+ ["","Mesaj gönderildi."],
+
+ ["","Birkaç saniye sonra..." ],
+
+ ["Esila","AHHAHAHAHAHA"],
+
+ ["Can","İşte o an bilmiyordun..."],
+
+ ["Can","Bu küçük mesajın hayatındaki en güzel konuşmayı başlatacağını."],
+
+ ["","Konuşmaya başladınız."],
+
+ ["","Sonra günler geçti."],
+
+ ["","Günler aylara dönüştü."],
+
+ ["","Ve o zamandan beri berabersiniz."],
+
+ ["Can","Bazı hikâyeler büyük olaylarla başlamaz."],
+
+ ["Can","Bazen sadece bir 'ahahahaha' yeter."],
+
+];
+
+
+let worldIndex=0;
+
+
+function startWorld(){
+
+ worldIndex=0;
+
+ worldDialogue.style.display="block";
+
+ showWorldLine();
+
+}
+
+
+function showWorldLine(){
+
+ if(worldIndex>=worldLines.length){
+
+   worldDialogue.style.display="none";
+
+   setTimeout(startChat,500);
+
+   return;
+
+ }
+
+ const [who,text]=worldLines[worldIndex];
+
+ typeText(
+   worldText,
+   text,
+   who,
+   ()=>{
+     worldIndex++;
+     showWorldLine();
+   }
+ );
+
+}
+
+
+worldDialogue.addEventListener("click",()=>{
+ dialogueClick(worldText);
+});
+
+
+/* ---------- CHAT ---------- */
+
+const messages =
+document.getElementById("messages");
+
+let chatIndex=0;
+
+const chatLines=[
+
+ ["can","Halısaha maçı mı bu 11'e 11 ne"],
+
+ ["esila","AHHAHAHAHAHA"],
+
+ ["can","Sen neden gülüyorsun ya 😂"],
+
+ ["esila","Çünkü çok komik yazmışsın"],
+
+ ["can","Daha yeni tanıştık ama dalga geçmeye başladın"],
+
+ ["esila","Belki alışmışımdır sana"],
+
+ ["can","Belki ben de alışırım sana"],
+
+ ["esila","Belki..."],
+
+ ["","Ve konuşmaya devam ettiniz."],
+
+ ["","Sonra bir baktınız..."],
+
+ ["","Artık birbirinizin hayatının bir parçasısınız."],
+
+];
+
+
+function startChat(){
+
+ go("chat");
+
+ messages.innerHTML="";
+
+ chatIndex=0;
+
+ showMessage();
+
+}
+
+
+function showMessage(){
+
+ if(chatIndex>=chatLines.length){
+
+   setTimeout(()=>go("choices"),500);
+
+   return;
+
+ }
+
+ const [who,text]=chatLines[chatIndex];
+
+ const msg=document.createElement("div");
+
+ msg.className="msg "+(
+   who==="can" ? "can" :
+   who==="esila" ? "esila" : ""
+ );
+
+ msg.textContent=text;
+
+ messages.appendChild(msg);
+
+ chatIndex++;
+
+ setTimeout(showMessage,700);
+
+}
+
+
+document.getElementById("chat")
+.addEventListener("click",()=>{
+
+ if(chatIndex>=chatLines.length){
+
+   go("choices");
+
+ }
+
+});
+
+
+/* ---------- SEÇİMLER ---------- */
+
+document.querySelectorAll(".choice")
+.forEach(btn=>{
+
+ btn.addEventListener("click",()=>{
+
+   const choice=btn.dataset.choice;
+
+   go("castle");
+
+   startCastle(choice);
+
+ });
+
+});
+
+
+/* ---------- PRENS / PRENSES ---------- */
+
+const castleDialogue=
+document.getElementById("castleDialogue");
+
+const castleText=
+castleDialogue.querySelector(".dialogueText");
+
+const castleSpeaker=
+castleDialogue.querySelector(".speaker");
+
+let castleIndex=0;
+
+let castleLines=[];
+
+
+function startCastle(choice){
+
+ const choicesText={
+
+   "1":[
+     ["Esila","Beni özledin mi?"],
+     ["Can","Hem de çok."],
+     ["Esila","O zaman beni kurtarmaya gel prensim. ❤️"]
+   ],
+
+   "2":[
+     ["Esila","Ben de seni bulduğuma mutluyum."],
+     ["Can","O zaman bir maceraya çıkalım."],
+     ["Esila","Hadi prensim."]
+   ],
+
+   "3":[
+     ["Can","Sana söylemek istediğim şey şu..."],
+     ["Can","Ne olursa olsun yanında olacağım."],
+     ["Esila","O zaman beni kurtarmaya gel."]
+   ]
+
+ };
+
+ castleLines=[
+
+   ["","Bir zamanlar uzak bir krallıkta..."],
+
+   ["","Bir prenses vardı."],
+
+   ["","Ve onu kurtarmaya gelen bir prens."],
+
+   ...choicesText[choice],
+
+   ["Esila","Ama önümde bir canavar var."],
+
+   ["Can","Korkma."],
+
+   ["Can","Seni kurtaracağım."],
+
+   ["","Can kılıcını kaldırdı."],
+
+   ["","Macera başladı."]
+
+ ];
+
+ castleIndex=0;
+
+ castleDialogue.style.display="block";
+
+ showCastleLine();
+
+}
+
+
+function showCastleLine(){
+
+ if(castleIndex>=castleLines.length){
+
+   castleDialogue.style.display="none";
+
+   setTimeout(startMonster,500);
+
+   return;
+
+ }
+
+ const [who,text]=castleLines[castleIndex];
+
+ typeText(
+   castleText,
+   text,
+   who,
+   ()=>{
+     castleIndex++;
+     showCastleLine();
+   }
+ );
+
+}
+
+
+castleDialogue.addEventListener("click",()=>{
+ dialogueClick(castleText);
+});
+
+
+/* ---------- CANAVAR ---------- */
+
+const monsterDialogue=
+document.getElementById("monsterDialogue");
+
+monsterDialogue.addEventListener("click",()=>{
+
+ go("mini");
+
+ startMini();
+
+});
+
+
+function startMonster(){
+
+ go("monster");
+
+}
+
+
+/* ---------- MİNİ OYUN ---------- */
+
+const arena=document.getElementById("arena");
+const heart=document.getElementById("heart");
+const score=document.getElementById("score");
+
+let hx=8;
+let hy=80;
+let collected=0;
+let miniFinished=false;
+
+function startMini(){
+
+ hx=8;
+ hy=80;
+ collected=0;
+ miniFinished=false;
+
+ heart.style.left=hx+"%";
+ heart.style.top=hy+"%";
+
+ arena.querySelectorAll(".collect,.enemy")
+ .forEach(e=>e.remove());
+
+ createCollectibles();
+ createEnemies();
+
+ updateScore();
+
+}
+
+
+function createCollectibles(){
+
+ const pos=[
+
+  [20,20],
+  [40,30],
+  [65,18],
+  [82,35],
+  [25,48],
+  [52,55],
+  [75,60],
+  [15,72],
+  [45,75],
+  [65,78],
+  [85,72],
+  [50,15]
+
+ ];
+
+ pos.forEach(([x,y])=>{
+
+   const e=document.createElement("div");
+
+   e.className="collect";
+
+   e.style.left=x+"%";
+   e.style.top=y+"%";
+
+   arena.appendChild(e);
+
+ });
+
+}
+
+
+function createEnemies(){
+
+ const pos=[
+
+  [35,20],
+  [58,38],
+  [78,50],
+  [38,62],
+  [70,75]
+
+ ];
+
+ pos.forEach(([x,y])=>{
+
+   const e=document.createElement("div");
+
+   e.className="enemy";
+
+   e.style.left=x+"%";
+   e.style.top=y+"%";
+
+   arena.appendChild(e);
+
+ });
+
+}
+
+
+function updateScore(){
+
+ score.textContent=
+ "Kalp: "+collected+" / 12";
+
+}
+
+
+function moveHeart(dir){
+
+ if(miniFinished)return;
+
+ const speed=4;
+
+ if(dir==="up")hy-=speed;
+ if(dir==="down")hy+=speed;
+ if(dir==="left")hx-=speed;
+ if(dir==="right")hx+=speed;
+
+ hx=Math.max(3,Math.min(92,hx));
+ hy=Math.max(5,Math.min(88,hy));
+
+ heart.style.left=hx+"%";
+ heart.style.top=hy+"%";
+
+ checkCollect();
+
+}
+
+
+function checkCollect(){
+
+ arena.querySelectorAll(".collect")
+ .forEach(e=>{
+
+   const x=parseFloat(e.style.left);
+   const y=parseFloat(e.style.top);
+
+   const d=Math.hypot(hx-x,hy-y);
+
+   if(d<7){
+
+     e.remove();
+
+     collected++;
+
+     updateScore();
+
+     if(collected>=12){
+
+       miniFinished=true;
+
+       setTimeout(startStars,700);
+
+     }
+
+   }
+
+ });
+
+}
+
+
+/* ---------- DOKUNMATİK TUŞLAR ---------- */
+
+document.querySelectorAll("#mini .pad")
+.forEach(btn=>{
+
+ const handler=e=>{
+
+   e.preventDefault();
+
+   moveHeart(btn.dataset.dir);
+
+ };
+
+ btn.addEventListener("pointerdown",handler);
+
+});
+
+
+/* ---------- YILDIZ BÖLÜMÜ ---------- */
+
+const starField=
+document.getElementById("starField");
+
+const starHeart=
+document.getElementById("starHeart");
+
+const starScore=
+document.getElementById("starScore");
+
+let sx=50;
+let sy=75;
+let starCollected=0;
+
+
+function startStars(){
+
+ go("stars");
+
+ sx=50;
+ sy=75;
+ starCollected=0;
+
+ starField.innerHTML="";
+
+ createStars();
+
+ updateStarScore();
+
+}
+
+
+function createStars(){
+
+ const pos=[
+
+  [15,25],
+  [32,18],
+  [52,30],
+  [72,20],
+  [88,38],
+  [25,52],
+  [55,55],
+  [80,68]
+
+ ];
+
+ pos.forEach(([x,y])=>{
+
+   const s=document.createElement("div");
+
+   s.className="bigStar";
+
+   s.style.left=x+"%";
+   s.style.top=y+"%";
+
+   starField.appendChild(s);
+
+ });
+
+}
+
+
+function moveStar(dir){
+
+ const speed=4;
+
+ if(dir==="up")sy-=speed;
+ if(dir==="down")sy+=speed;
+ if(dir==="left")sx-=speed;
+ if(dir==="right")sx+=speed;
+
+ sx=Math.max(3,Math.min(94,sx));
+ sy=Math.max(10,Math.min(88,sy));
+
+ starHeart.style.left=sx+"%";
+ starHeart.style.top=sy+"%";
+
+ checkStars();
+
+}
+
+
+function checkStars(){
+
+ starField.querySelectorAll(".bigStar")
+ .forEach(s=>{
+
+   const x=parseFloat(s.style.left);
+   const y=parseFloat(s.style.top);
+
+   if(Math.hypot(sx-x,sy-y)<7){
+
+     s.remove();
+
+     starCollected++;
+
+     updateStarScore();
+
+     if(starCollected>=8){
+
+       setTimeout(startFinal,1000);
+
+     }
+
+   }
+
+ });
+
+}
+
+
+function updateStarScore(){
+
+ starScore.textContent=
+ "Yıldız: "+starCollected+" / 8";
+
+}
+
+
+document.querySelectorAll("#stars .pad")
+.forEach(btn=>{
+
+ const handler=e=>{
+
+   e.preventDefault();
+
+   moveStar(btn.dataset.star);
+
+ };
+
+ btn.addEventListener("pointerdown",handler);
+
+});
+
+
+/* ---------- FİNAL ---------- */
+
+function startFinal(){
+
+ go("final");
+
+}
+
+
+document.getElementById("restart")
+.addEventListener("click",()=>{
+
+ location.reload();
+
+});
+
+
+/*
+====================================================
+ MOBİL GÜVENLİĞİ
+====================================================
+*/
+
+document.addEventListener("contextmenu",e=>{
+ e.preventDefault();
+});
+
+document.addEventListener("gesturestart",e=>{
+ e.preventDefault();
+});
+
+document.addEventListener("touchmove",e=>{
+ e.preventDefault();
+},{passive:false});
+
 </script>
+
 </body>
 </html>
