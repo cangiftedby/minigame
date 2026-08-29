@@ -9,332 +9,191 @@
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
-            touch-action: manipulation;
         }
         body {
             margin: 0;
             padding: 0;
             background: #1a0a10;
             font-family: 'Arial', sans-serif;
-            overflow: hidden;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
             height: 100vh;
             color: white;
+            overflow: hidden;
         }
         #game-container {
             position: relative;
             width: 100%;
             max-width: 400px;
-            height: 65vh;
+            height: 80vh;
             background: linear-gradient(to bottom, #ffb6c1, #ffe6e6);
             border: 3px solid #d63384;
-            border-radius: 15px;
-            overflow: hidden;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
-        .ui {
-            position: absolute;
-            top: 10px;
-            width: 100%;
-            display: flex;
-            justify-content: space-around;
-            font-size: 18px;
+        .header-tag {
+            background: #d63384;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
             font-weight: bold;
-            color: #b30047;
-            z-index: 10;
         }
-        /* Karakterler */
-        .character {
-            position: absolute;
-            width: 45px;
-            height: 65px;
-            bottom: 15px;
-        }
-        #esila {
-            left: 50px;
-        }
-        .esila-head {
-            position: absolute;
-            top: 0;
-            left: 5px;
-            width: 35px;
-            height: 35px;
-            background: #ff3366;
-            border-radius: 50% 50% 40% 40%;
-            border: 2px solid #b3003b;
-        }
-        .esila-body {
-            position: absolute;
-            top: 32px;
-            left: 2px;
-            width: 41px;
-            height: 33px;
-            background: #ff66b2;
-            border-radius: 12px 12px 5px 5px;
-        }
-        #can-hedef {
-            position: absolute;
-            right: 40px;
-            bottom: 15px;
-            width: 45px;
-            height: 65px;
-        }
-        .can-head {
-            position: absolute;
-            top: 0;
-            left: 5px;
-            width: 35px;
-            height: 35px;
-            background: #ffdbac;
-            border-radius: 50%;
-        }
-        .can-hair {
-            position: absolute;
-            top: -2px;
-            left: 4px;
-            width: 37px;
-            height: 15px;
-            background: #111;
-            border-radius: 50% 50% 20% 20%;
-        }
-        .can-body {
-            position: absolute;
-            top: 32px;
-            left: 2px;
-            width: 41px;
-            height: 33px;
-            background: #2b580c;
-            border-radius: 12px 12px 5px 5px;
-        }
-        /* Kalpler */
-        .item {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background-color: red;
-            transform: rotate(45deg);
-        }
-        .item::before, .item::after {
-            content: "";
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background-color: red;
-            border-radius: 50%;
-        }
-        .item::before { top: -12px; left: 0; }
-        .item::after { top: 0; left: -12px; }
-
-        /* Mobil Kontroller */
-        .controls {
-            display: flex;
-            justify-content: space-between;
+        .story-box {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
             width: 100%;
-            max-width: 400px;
-            padding: 15px;
-            background: #2a111b;
-            border-radius: 0 0 15px 15px;
+            font-size: 16px;
+            line-height: 1.5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 10px 0;
+        }
+        .choices {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
         .btn {
-            flex: 1;
-            margin: 0 10px;
-            padding: 15px;
             background: #ff4d6d;
             color: white;
             border: none;
+            padding: 15px;
             border-radius: 12px;
-            font-size: 22px;
+            font-size: 16px;
             font-weight: bold;
-            text-align: center;
+            cursor: pointer;
             box-shadow: 0 4px #b3003b;
+            transition: 0.1s;
         }
         .btn:active {
             transform: translateY(4px);
             box-shadow: 0 0 #b3003b;
         }
-
-        #message-screen {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(26, 10, 16, 0.95);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-            z-index: 20;
-            border-radius: 15px;
-        }
-        h2 { color: #ff4d6d; margin-bottom: 10px; }
-        p { font-size: 16px; line-height: 1.5; color: #ffd1dc; margin-bottom: 20px; }
-        .start-btn {
-            background: #ff4d6d;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 18px;
-            border-radius: 8px;
+        .feedback {
             font-weight: bold;
-            cursor: pointer;
+            color: #b30047;
+            margin-top: 5px;
+            min-height: 24px;
         }
     </style>
 </head>
 <body>
 
     <div id="game-container">
-        <div id="message-screen">
-            <h2 id="screen-title">Hoş Geldin Esila ❤️</h2>
-            <p id="screen-text">Can'a ulaşmak için düşen 10 kalbi topla! Sol ve sağ tuşları kullan.</p>
-            <button class="start-btn" onclick="oyunuBaslat()">Oyuna Başla</button>
+        <div class="header-tag" id="step-indicator">Bölüm 1 / 4</div>
+        
+        <div class="story-box" id="story-text">
+            Yükleniyor...
         </div>
 
-        <div class="ui">
-            <span>Kalpler: <span id="score">0</span>/10</span>
-            <span>Esila & Can</span>
-        </div>
+        <div class="feedback" id="feedback-text"></div>
 
-        <div id="esila" class="character">
-            <div class="esila-head"></div>
-            <div class="esila-body"></div>
+        <div class="choices" id="choices-container">
+            <!-- Butonlar buraya dinamik gelecéks -->
         </div>
-
-        <div id="can-hedef">
-            <div class="can-head">
-                <div class="can-hair"></div>
-            </div>
-            <div class="can-body"></div>
-        </div>
-    </div>
-
-    <div class="controls">
-        <button class="btn" id="sol-btn">◀ Sol</button>
-        <button class="btn" id="sag-btn">Sağ ▶</button>
     </div>
 
     <script>
-        let score = 0;
-        let esilaX = 50;
-        let oyunAktif = false;
-        let solBasili = false;
-        let sagBasili = false;
-        let kalpler = [];
+        const steps = [
+            {
+                tag: "Bölüm 1: Tanışma Anı ⚽",
+                text: "TikTok'ta gezinirken Esila'nın postuna denk geldin. Skorun 11-11 bittiği bir FIFA maçıydı. DM'den ilk ne yazdıydın hatırlıyor musun?",
+                choices: [
+                    { text: "Selam, tanışabilir miyiz?", correct: false, feedback: "Yok artık, o kadar düz mü yazacağız kanka?" },
+                    { text: "11-11 maç mı biter halı saha mı bu?", correct: true, feedback: "Helal lan! O efsane açılışla her şey başladı 😄" },
+                    { text: "FIFA'da profesyonel misin?", correct: false, feedback: "Yanlış! Halı saha esprisini unuttun mu?" }
+                ]
+            },
+            {
+                tag: "Bölüm 2: İç Espriler 🐴",
+                text: "Aranızda sürekli birbirinize takıldığınız, o efsaneleşmiş hitap şekliniz nedir?",
+                choices: [
+                    { text: "Kankacım", correct: false, feedback: "Hadi ya, o kadar da değil kanka :D" },
+                    { text: "Eşşek Cüce", correct: true, feedback: "İşte bu! Aranızdaki en tatlı hitap :)" },
+                    { text: "Güzelim", correct: false, feedback: "Bu da güzel ama aranızdaki o özel hitap bu değil!" }
+                ]
+            },
+            {
+                tag: "Bölüm 3: Uzak Mesafe Gerçeği 🌍",
+                text: "Şu an aranızda mesafeler var ve henüz yüz yüze gelmediniz. Peki bu durumu kafaya takıyor musunuz?",
+                choices: [
+                    { text: "Asla! Mesafeler sadece sayı, sevgi her şeyi yener ❤️", correct: true, feedback: "Kesinlikle öyle. Uzakta olması değerini daha da arttırıyor." },
+                    { text: "Biraz zor tabii ki", correct: false, feedback: "Zor ama sevgi her engeli aşar!" }
+                ]
+            },
+            {
+                tag: "Bölüm 4: Büyük Sürpriz 🤫",
+                text: "Esila...",
+                choices: [
+                    { text: "Devamını Oku...", correct: "final", feedback: "" }
+                ]
+            }
+        ];
 
-        const esila = document.getElementById('esila');
-        const scoreDisplay = document.getElementById('score');
-        const messageScreen = document.getElementById('message-screen');
-        const screenTitle = document.getElementById('screen-title');
-        const screenText = document.getElementById('screen-text');
-        const container = document.getElementById('game-container');
+        let currentStep = 0;
 
-        // Dokunma ve Fare Olayları (Mobilde takılmasın diye optimize edildi)
-        const solBtn = document.getElementById('sol-btn');
-        const sagBtn = document.getElementById('sag-btn');
-
-        solBtn.addEventListener('touchstart', (e) => { e.preventDefault(); solBasili = true; });
-        solBtn.addEventListener('touchend', (e) => { e.preventDefault(); solBasili = false; });
-        solBtn.addEventListener('mousedown', () => { solBasili = true; });
-        solBtn.addEventListener('mouseup', () => { solBasili = false; });
-
-        sagBtn.addEventListener('touchstart', (e) => { e.preventDefault(); sagBasili = true; });
-        sagBtn.addEventListener('touchend', (e) => { e.preventDefault(); sagBasili = false; });
-        sagBtn.addEventListener('mousedown', () => { sagBasili = true; });
-        sagBtn.addEventListener('mouseup', () => { sagBasili = false; });
-
-        function oyunuBaslat() {
-            score = 0;
-            esilaX = 50;
-            scoreDisplay.textContent = score;
-            messageScreen.style.display = 'none';
+        function renderStep() {
+            const step = steps[currentStep];
+            document.getElementById('step-indicator').textContent = step.tag;
+            document.getElementById('story-text').innerHTML = step.text;
+            document.getElementById('feedback-text').textContent = "";
             
-            // Eski kalpleri temizle
-            kalpler.forEach(k => k.element.remove());
-            kalpler = [];
-            
-            oyunAktif = true;
-            loop();
-        }
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = "";
 
-        function kalpUret() {
-            if (!oyunAktif) return;
-            const kalpEl = document.createElement('div');
-            kalpEl.classList.add('item');
-            const randomX = Math.random() * 340;
-            kalpEl.style.left = randomX + 'px';
-            kalpEl.style.top = '-30px';
-            container.appendChild(kalpEl);
-
-            kalpler.push({
-                element: kalpEl,
-                x: randomX,
-                y: -30,
-                hiz: Math.random() * 1.5 + 2
+            step.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = choice.text;
+                btn.onclick = () => handleChoice(choice);
+                choicesContainer.appendChild(btn);
             });
         }
 
-        let uretimSayaci = 0;
-
-        function loop() {
-            if (!oyunAktif) return;
-
-            // Karakter hareket
-            if (solBasili) esilaX -= 5;
-            if (sagBasili) esilaX += 5;
-            if (esilaX < 10) esilaX = 10;
-            if (esilaX > 340) esilaX = 340;
-            esila.style.left = esilaX + 'px';
-
-            // Kalp üretimi
-            uretimSayaci++;
-            if (uretimSayaci % 50 === 0) {
-                kalpUret();
+        function handleChoice(choice) {
+            if (choice.correct === "final") {
+                showFinal();
+                return;
             }
 
-            // Kalpleri hareket ettir ve çarpışma kontrolü yap
-            for (let i = kalpler.length - 1; i >= 0; i--) {
-                let k = kalpler[i];
-                k.y += k.hiz;
-                k.element.style.top = k.y + 'px';
+            const feedbackEl = document.getElementById('feedback-text');
+            feedbackEl.textContent = choice.feedback;
 
-                // Çarpışma kutusu (Esila ile kalp)
-                if (
-                    k.y >= 360 && k.y <= 420 &&
-                    k.x >= esilaX - 20 && k.x <= esilaX + 35
-                ) {
-                    k.element.remove();
-                    kalpler.splice(i, 1);
-                    score++;
-                    scoreDisplay.textContent = score;
-
-                    if (score >= 10) {
-                        oyunuBitir();
-                        return;
-                    }
-                } else if (k.y > 430) {
-                    k.element.remove();
-                    kalpler.splice(i, 1);
-                }
+            if (choice.correct) {
+                setTimeout(() => {
+                    currentStep++;
+                    renderStep();
+                }, 1500);
             }
-
-            requestAnimationFrame(loop);
         }
 
-        function oyunuBitir() {
-            oyunAktif = false;
-            kalpler.forEach(k => k.element.remove());
-            kalpler = [];
-
-            screenTitle.textContent = "İyi ki Varsın Esila ❤️";
-            screenText.innerHTML = "10 kalbi başarıyla topladın!<br>Can seni çok seviyor, iyi ki hayatımdasın. 🥰";
-            messageScreen.style.display = 'flex';
-            document.querySelector('.start-btn').textContent = "Tekrar Oyna";
+        function showFinal() {
+            document.getElementById('step-indicator').textContent = "Büyük Sürpriz ❤️";
+            document.getElementById('story-text').innerHTML = `
+                Uzaklarda olman ve henüz buluşmamış olmamız hiçbir şeyi değiştirmez.<br><br>
+                <b>Asıl sürpriz şu:</b><br>
+                Bir gün hiç haber vermeden, ansızın kapında belireceğim ve o eşşek cüceye sarılacağım! Hazırlıklı ol Esila. Seni çok seviyorum! 🥰
+            `;
+            document.getElementById('feedback-text').textContent = "";
+            
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = `
+                <button class="btn" style="background: #2b580c;" onclick="location.reload()">Baştan Oyna ❤️</button>
+            `;
         }
+
+        // Oyunu başlat
+        renderStep();
     </script>
 </body>
 </html>
