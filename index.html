@@ -2,13 +2,17 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can & Esila: Undertale Tarzı Hikaye</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Can & Esila - Hikayemiz</title>
     <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
         body {
-            background-color: #111;
+            background-color: #0d0d0d;
             color: #fff;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -17,156 +21,202 @@
             margin: 0;
             overflow: hidden;
         }
-        #game-container {
-            width: 700px;
-            height: 450px;
-            border: 4px solid #fff;
-            background-color: #000;
+        #phone-frame {
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            max-height: 850px;
+            background: #000;
+            border: 12px solid #222;
+            border-radius: 40px;
             display: flex;
             flex-direction: column;
             position: relative;
-            box-shadow: 0 0 20px #fff;
-        }
-        #screen {
-            flex: 3;
-            position: relative;
-            background: #1a1a1a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
             overflow: hidden;
         }
-        #dialogue-box {
+        #screen {
             flex: 1;
-            border-top: 4px solid #fff;
-            padding: 15px;
-            font-size: 18px;
-            background-color: #000;
+            position: relative;
+            background: #111;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-        }
-        #choices {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        button {
-            background: #000;
-            color: #fff;
-            border: 2px solid #fff;
-            padding: 8px 15px;
-            font-family: 'Courier New', Courier, monospace;
-            cursor: pointer;
-            font-size: 16px;
-            transition: 0.2s;
-        }
-        button:hover {
-            background: #fff;
-            color: #000;
-        }
-        .character-art {
-            font-size: 60px;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
             text-align: center;
+        }
+        .scene-visual {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        #story-text {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #ddd;
+            padding: 0 15px;
+            min-height: 80px;
+        }
+        #action-container {
+            padding: 20px;
+            background: #1a1a1a;
+            border-top: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .action-btn {
+            background: #fe2c55;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(254, 44, 85, 0.3);
+        }
+        .action-btn:active {
+            transform: scale(0.96);
+            background: #e0244a;
+        }
+        .chat-box {
+            background: #222;
+            border-radius: 15px;
+            padding: 15px;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .chat-msg {
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+        .msg-can {
+            background: #0095f6;
+            color: white;
+            align-self: flex-end;
+            margin-left: 20%;
+        }
+        .msg-esila {
+            background: #333;
+            color: white;
+            align-self: flex-start;
+            margin-right: 20%;
         }
     </style>
 </head>
 <body>
 
-    <div id="game-container">
+    <div id="phone-frame">
         <div id="screen">
-            <div id="visual-area" class="character-art">🎮</div>
+            <div id="visual" class="scene-visual">📱</div>
+            <div id="story-text">Yükleniyor...</div>
         </div>
-        <div id="dialogue-box">
-            <div id="text-content">Yükleniyor...</div>
-            <div id="choices"></div>
+        <div id="action-container">
+            <div id="buttons"></div>
         </div>
     </div>
 
     <script>
-        const story = [
+        const gameFlow = [
             {
-                text: "Can (düz siyah saçlı) telefonda takılıyor ve reels'te bir FIFA maçı videosuna denk geliyor: 11'e 11 biten garip bir maç.",
-                visual: "📱⚽",
-                choices: [
-                    { text: "Yorum yaz: 'Halısaha maçı mı bu 11 e 11 ne?'", next: 1 }
+                visual: "📲",
+                text: "Can, gece odasında uzanmış TikTok'ta geziniyor. Karşısına 11'e 11 biten garip bir halısaha maçı videosu çıkıyor.",
+                buttons: [
+                    { text: "Doğrudanlara (DM) gir ve yaz", next: 1 }
                 ]
             },
             {
-                text: "Videoya yorumu attıktan kısa süre sonra bildirim geliyor... Esila (türbanlı zarafetiyle) yorumuna cevap veriyor: 'ahahhahaha 😂'",
-                visual: "💬✨",
-                choices: [
-                    { text: "DM'den yürümeye başla", next: 2 }
+                visual: "💬",
+                text: "Can, videoyu atana DM'den yazdı: 'Halısaha maçı mı bu 11 e 11 ne?'",
+                buttons: [
+                    { text: "Esila'nın cevap vermesini bekle...", next: 2 }
                 ]
             },
             {
-                text: "O gün bugündür espriler, sabahlara kadar süren konuşmalar ve birlikte kurulan hayaller... Artık ayrılmaz bir ikilisiniz.",
-                visual: "❤️👑",
-                choices: [
-                    { text: "Birlikte kurduğumuz hayal dünyasına gir!", next: 3 }
+                visual: "✨",
+                text: "Bildirim geldi! Esila (türbanlı zarafetiyle gülümseyerek) mesajına yanıt verdi: 'ahahhahaha 😂'",
+                buttons: [
+                    { text: "Sohbeti koyulaştır ve tanış", next: 3 }
                 ]
             },
             {
-                text: "ANCAK DİKKAT ET! Prenses Esila'yı kaçırmaya çalışan korkunç bir 'Canavar' belirdi! Onu kurtarmalısın!",
-                visual: "👾👑👹",
-                choices: [
-                    { text: "Mini-Game'e Başla: Canavarı Alt Et!", next: 4 }
+                visual: "❤️",
+                text: "O gün bugündür her anı birlikte paylaşıyorsunuz. Sabahlara kadar konuşmalar ve geleceğe dair kurulan hayaller...",
+                buttons: [
+                    { text: "Birlikte kurduğumuz masal dünyasına geç", next: 4 }
                 ]
             },
             {
-                text: "BATTLE MODE (Undertale Tarzı): Canavar üzerine saldırıyor! Doğru hamleyi seç!",
-                visual: "⚔️🛡️",
-                choices: [
-                    { text: "Kılıçla Saldır", next: 5 },
-                    { text: "Esila'nın Sevgisiyle Güç Topla", next: 6 }
+                visual: "👑👹",
+                text: "HAYAL DÜNYASI: Prenses Esila kulede mahsur kaldı ve korkunç bir canavar onu kaçırdı! Siyah saçlı kahraman Can olarak onu kurtarmalısın!",
+                buttons: [
+                    { text: "Kılıcını kuşan ve kurtarmaya git!", next: 5 }
                 ]
             },
             {
-                text: "Kılıç vuruşu etkisiz kaldı! Canavar daha da öfkelendi!",
-                visual: "💥❌",
-                choices: [
-                    { text: "Geri dön ve doğru olanı seç", next: 4 }
+                visual: "⚔️",
+                text: "Canavar karşına dikildi! 'Prensesi asla alamazsın!' diye kükrüyor.",
+                buttons: [
+                    { text: "Kılıçla saldır", next: 6 },
+                    { text: "Esila'nın sevgisiyle güçlen", next: 7 }
                 ]
             },
             {
-                text: "Esila sana kalp gönderdi! İçindeki sevgi gücüyle canavarı tek vuruşta yok ettin! Prenses Esila kurtuldu!",
-                visual: "💖👑🎉",
-                choices: [
-                    { text: "Mutlu Son: Birlikte tahta geçin", next: 7 }
+                visual: "💥",
+                text: "Kılıç darbesi canavara işlemedi! Canavar seni geri püskürttü.",
+                buttons: [
+                    { text: "Tekrar dene (Doğru hamleyi seç)", next: 5 }
                 ]
             },
             {
-                text: "SON: Can & Esila masalı sonsuza kadar mutlu devam ediyor. İyi ki o FIFA videosuna o yorumu atmışsın Can! ❤️",
-                visual: "👑✨💍",
-                choices: [
-                    { text: "Baştan Başla", next: 0 }
+                visual: "💖👑",
+                text: "Esila'nın sana olan sevgisi içindeki gücü uyandırdı! Tek hamlede canavarı alt ettin ve Prenses Esila'yı kurtardın!",
+                buttons: [
+                    { text: "Mutlu Sona Ulaş", next: 8 }
+                ]
+            },
+            {
+                visual: "💍✨",
+                text: "SON: İyi ki o TikTok videosuna o DM'i atmışsın Can. Gerçek hayatta da masallarda da sonsuza kadar birlikteyiz. ❤️",
+                buttons: [
+                    { text: "Baştan Oyna", next: 0 }
                 ]
             }
         ];
 
-        let currentNode = 0;
+        let currentStep = 0;
 
-        function updateGame() {
-            const node = story[currentNode];
-            document.getElementById("text-content").innerText = node.text;
-            document.getElementById("visual-area").innerText = node.visual;
+        function renderGame() {
+            const data = gameFlow[currentStep];
+            document.getElementById("visual").innerText = data.visual;
+            document.getElementById("story-text").innerText = data.text;
             
-            const choicesDiv = document.getElementById("choices");
-            choicesDiv.innerHTML = "";
+            const btnContainer = document.getElementById("buttons");
+            btnContainer.innerHTML = "";
 
-            node.choices.forEach(choice => {
+            data.buttons.forEach(btnInfo => {
                 const btn = document.createElement("button");
-                btn.innerText = choice.text;
+                btn.className = "action-btn";
+                btn.innerText = btnInfo.text;
                 btn.onclick = () => {
-                    currentNode = choice.next;
-                    updateGame();
+                    currentStep = btnInfo.next;
+                    renderGame();
                 };
-                choicesDiv.appendChild(btn);
+                btnContainer.appendChild(btn);
             });
         }
 
-        // Oyunu başlat
-        updateGame();
+        renderGame();
     </script>
 </body>
 </html>
